@@ -147,6 +147,8 @@ I was able to track this down to incorrect buffer sizes in the host system, and 
 
 Tried the process from (https://forums.docker.com/t/how-to-tune-kernel-properties-in-docker-images/25291/2) to fix this on the host. It worked to make the warning go away. However, the self discovery still did not work. The nodes did not find one another.
 
+##### Multicast binding
+
 The comments at the end of the [blog post](http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html?showComment=1486973193052#c4574091988464746862) indicate that the servers do not find each other because the [discovery must happen over multicast](http://www.keycloak.org/docs/2.2/server_installation_guide/topics/clustering/multicast.html) and the private interface's [default bind address is set to 127.0.0.1](http://www.keycloak.org/docs/2.2/server_installation_guide/topics/network/bind-address.html#_bind-address). Therefore they do not find each other. 
 
 To fix this the configuration file in `$(KEYCLOAK_ROOT)/standalone/configuration/standalone-ha.xml` needs to be updated with the proper bind address. 
