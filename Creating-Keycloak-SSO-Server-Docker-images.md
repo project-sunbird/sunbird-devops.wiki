@@ -122,6 +122,8 @@ We can monitor this server coming up with:
 
     docker logs -f keycloak_2
 
+#### Cluster woes
+
 I found that the cluster did not get created properly. The two keycloak instances could not communicate with each other. Checking the logs showed some warnings.
 
     10:36:13,998 WARN  [org.jgroups.protocols.UDP] (MSC service thread 1-3) JGRP000015: the send buffer of socket ManagedDatagramSocketBinding was set to 1MB, but the OS only allocated 212.99KB. This might lead to performance problems. Please set your max send buffer in the OS correctly (e.g. net.core.wmem_max on Linux)
@@ -143,4 +145,90 @@ I was able to track this down to incorrect buffer sizes in the host system, and 
 >
 >     sysctl -p
 
-Tried the process from (https://forums.docker.com/t/how-to-tune-kernel-properties-in-docker-images/25291/2) to fix this. It worked as far as making the warning go away. However, the self discovery did not work. The nodes still did not find one another
+Tried the process from (https://forums.docker.com/t/how-to-tune-kernel-properties-in-docker-images/25291/2) to fix this on the host. It worked to make the warning go away. However, the self discovery still did not work. The nodes did not find one another.
+
+The comments at the end of the [blog post](http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html?showComment=1486973193052#c4574091988464746862) indicate that the servers do not find each other because the default bind address for the private network interfaces is set to 127.0.0.1. Therefore they do not find each other. 
+
+To fix this the configuration file in $(KEYCLOAK_ROOT)/standalone/configuration/standalone-ha.xml needs to be updated with the proper bind address. 
+
+#### Solution to multicast binding
+
+Found two solutions to this:
+1. This [Dockerfile](https://github.com/jmowla/keycloak/blob/master/server-ha-postgres/Dockerfile), which builds and runs a java executable which figures out the address of the host and overrides the configuration in the docker CMD
+2. This [XSL transform](https://github.com/jboss-dockerfiles/keycloak/commit/67483e6c9bd6aaa2ec477b197388dd473c1a5536) which is applied in the docker file and binds the the eth0 interface instead of running java code.
+
+The first requires running some untrusted Java code. The second applies a hard-to-understand XSL transform.
+
+#### Workaround
+
+Finally, I chose a slightly quicker way to test the clustering. I ran the same jboss/keycloak-ha-postgres container but overrode the Docker CMD inside the Dockerfile on the command-line and substituted the IP addresses of the new containers which were going to be created. The command reads:
+
+    docker run -p 8080:8080\
+               --name keycloak_1\
+               --link auth_postgres:postgres\
+               -e POSTGRES_DATABASE=keycloak\
+               -e POSTGRES_USER=keycloak\
+               -e POSTGRES_PASSWORD=password\
+               -d jboss/keycloak-ha-postgres\
+               -b 0.0.0.0 --server-config standalone-ha.xml\
+               -Djboss.bind.address.private=172.17.0.3
+
+For the first keycloak server and
+
+    docker run -p 8081:8080\
+               --name keycloak_2\
+               --link auth_postgres:postgres\
+               -e POSTGRES_DATABASE=keycloak\
+               -e POSTGRES_USER=keycloak\
+               -e POSTGRES_PASSWORD=password\
+               -d jboss/keycloak-ha-postgres\
+               -b 0.0.0.0 --server-config standalone-ha.xml\
+               -Djboss.bind.address.private=172.17.0.4
+
+The parameters being passed were taken from the [jboss/keycloak/server-ha-postgres/Dockerfile](https://github.com/jboss-dockerfiles/keycloak/blob/master/server-ha-postgres/Dockerfile#L3) and extended to override the private bind address.
+
+Check the logs now
+    
+    docker logs -f keycloak_2
+
+And boom! The clustering seems to be working now over multicast.
+
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-4) ISPN000078: Starting JGroups channel ejb
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-1) ISPN000078: Starting JGroups channel keycloak
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000078: Starting JGroups channel server
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-2) ISPN000078: Starting JGroups channel hibernate
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-4) ISPN000094: Received new cluster view for channel ejb: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000094: Received new cluster view for channel server: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-2) ISPN000094: Received new cluster view for channel hibernate: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000079: Channel server local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-2) ISPN000079: Channel hibernate local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-1) ISPN000094: Received new cluster view for channel keycloak: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-1) ISPN000079: Channel keycloak local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-4) ISPN000079: Channel ejb local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000078: Starting JGroups channel web
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000094: Received new cluster view for channel web: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000079: Channel web local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+
+#### Next steps
+
+##### Deploy to swarm
+
+The docker containers are now running keycloak on the same host and can communicate with each other and the database successfully. 
+
+    docker ps
+    CONTAINER ID        IMAGE                        COMMAND                  CREATED             STATUS              PORTS                    NAMES
+    b1a6f11e0e03        jboss/keycloak-ha-postgres   "/opt/jboss/docker..."   28 minutes ago      Up 28 minutes       0.0.0.0:8081->8080/tcp   keycloak_2
+    e85037dc89ef        jboss/keycloak-ha-postgres   "/opt/jboss/docker..."   30 minutes ago      Up 30 minutes       0.0.0.0:8080->8080/tcp   keycloak_1
+    b56575c69022        postgres                     "docker-entrypoint..."   8 hours ago         Up 8 hours          5432/tcp                 auth_postgres
+
+The next steps are to move the keycloak containers out of the single host they are living on and deploy each of them on a different host. There are three nodes available in the swarm.
+
+    docker node ls
+    ID                            HOSTNAME                            STATUS              AVAILABILITY        MANAGER STATUS
+    drgx9m8soienxkm2swls8x9kf     swarmm-agentpublic-26640432000002   Ready               Active
+    tkfho6al04id1njzbtf2tnayw     swarmm-agentpublic-26640432000000   Ready               Active
+    tu7v80ggjfwb8155ba3ykbu8n *   swarmm-master-26640432-0            Ready               Pause               Leader
+
+Deploying to the swarm will require that
+- the command-line parameters provide the right bind address based on the host where the container is being deployed.
+- the multicast traffic is passed within the network. Based on the fact that this will be running in Azure/AWS this might be problematic because it turns out that most public clouds block multicast traffic. There does seem to be a workaround which works over [unicast](https://issues.jboss.org/browse/KEYCLOAK-2480) which is allowed in Azure at a minimum.
