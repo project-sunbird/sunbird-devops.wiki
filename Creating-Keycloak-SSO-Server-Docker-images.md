@@ -147,9 +147,9 @@ I was able to track this down to incorrect buffer sizes in the host system, and 
 
 Tried the process from (https://forums.docker.com/t/how-to-tune-kernel-properties-in-docker-images/25291/2) to fix this on the host. It worked to make the warning go away. However, the self discovery still did not work. The nodes did not find one another.
 
-The comments at the end of the [blog post](http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html?showComment=1486973193052#c4574091988464746862) indicate that the servers do not find each other because the default bind address for the private network interfaces is set to 127.0.0.1. Therefore they do not find each other. 
+The comments at the end of the [blog post](http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html?showComment=1486973193052#c4574091988464746862) indicate that the servers do not find each other because the [discovery must happen over multicast](http://www.keycloak.org/docs/2.2/server_installation_guide/topics/clustering/multicast.html) and the private interface's [default bind address is set to 127.0.0.1](http://www.keycloak.org/docs/2.2/server_installation_guide/topics/network/bind-address.html#_bind-address). Therefore they do not find each other. 
 
-To fix this the configuration file in $(KEYCLOAK_ROOT)/standalone/configuration/standalone-ha.xml needs to be updated with the proper bind address. 
+To fix this the configuration file in `$(KEYCLOAK_ROOT)/standalone/configuration/standalone-ha.xml` needs to be updated with the proper bind address. 
 
 #### Solution to multicast binding
 
@@ -193,21 +193,21 @@ Check the logs now
 
 And boom! The clustering seems to be working now over multicast.
 
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-4) ISPN000078: Starting JGroups channel ejb
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-1) ISPN000078: Starting JGroups channel keycloak
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000078: Starting JGroups channel server
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-2) ISPN000078: Starting JGroups channel hibernate
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-4) ISPN000094: Received new cluster view for channel ejb: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000094: Received new cluster view for channel server: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-2) ISPN000094: Received new cluster view for channel hibernate: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000079: Channel server local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-2) ISPN000079: Channel hibernate local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-1) ISPN000094: Received new cluster view for channel keycloak: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-1) ISPN000079: Channel keycloak local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-4) ISPN000079: Channel ejb local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000078: Starting JGroups channel web
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000094: Received new cluster view for channel web: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
-    INFO  [org.infinispan.remoting.transport.jgroups.JGroupsTransport] (MSC service thread 1-3) ISPN000079: Channel web local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  (MSC service thread 1-4) ISPN000078: Starting JGroups channel ejb
+    INFO  (MSC service thread 1-1) ISPN000078: Starting JGroups channel keycloak
+    INFO  (MSC service thread 1-3) ISPN000078: Starting JGroups channel server
+    INFO  (MSC service thread 1-2) ISPN000078: Starting JGroups channel hibernate
+    INFO  (MSC service thread 1-4) ISPN000094: Received new cluster view for channel ejb: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  (MSC service thread 1-3) ISPN000094: Received new cluster view for channel server: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  (MSC service thread 1-2) ISPN000094: Received new cluster view for channel hibernate: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  (MSC service thread 1-3) ISPN000079: Channel server local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  (MSC service thread 1-2) ISPN000079: Channel hibernate local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  (MSC service thread 1-1) ISPN000094: Received new cluster view for channel keycloak: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  (MSC service thread 1-1) ISPN000079: Channel keycloak local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  (MSC service thread 1-4) ISPN000079: Channel ejb local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
+    INFO  (MSC service thread 1-3) ISPN000078: Starting JGroups channel web
+    INFO  (MSC service thread 1-3) ISPN000094: Received new cluster view for channel web: [e85037dc89ef|1] (2) [e85037dc89ef, b1a6f11e0e03]
+    INFO  (MSC service thread 1-3) ISPN000079: Channel web local address is b1a6f11e0e03, physical addresses are [172.17.0.4:55200]
 
 #### Next steps
 
@@ -231,4 +231,4 @@ The next steps are to move the keycloak containers out of the single host they a
 
 Deploying to the swarm will require that
 - the command-line parameters provide the right bind address based on the host where the container is being deployed.
-- the multicast traffic is passed within the network. Based on the fact that this will be running in Azure/AWS this might be problematic because it turns out that most public clouds block multicast traffic. There does seem to be a workaround which works over [unicast](https://issues.jboss.org/browse/KEYCLOAK-2480) which is allowed in Azure at a minimum.
+- the multicast traffic is passed within the network. Based on the fact that this will be running in Azure/AWS this might be problematic because it turns out that Azure does not support multicast traffic. It's not clear if the docker swarm can support multicast. However, there does seem to be a workaround which works over [unicast](https://issues.jboss.org/browse/KEYCLOAK-2480) which should allow us to get this working in the swarm.
