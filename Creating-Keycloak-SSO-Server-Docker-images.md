@@ -142,3 +142,5 @@ I was able to track this down to incorrect buffer sizes in the host system, and 
 > Then run this command for the changes to take effect :
 >
 >     sysctl -p
+
+Tried the process from (https://forums.docker.com/t/how-to-tune-kernel-properties-in-docker-images/25291/2) to fix this. It worked as far as making the warning go away. However, the self discovery did not work. The nodes still did not find one another
