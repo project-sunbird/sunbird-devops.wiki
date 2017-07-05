@@ -26,9 +26,9 @@ Need to set env vars to allow the Docker client to communicate with the daemon.
 Since there were no containers started the output was empty.
 
 ## Start Postgres container
-  docker run --name auth_postgres \ 
-             -e POSTGRES_DATABASE=keycloak \
-             -e POSTGRES_USER=keycloak \
-             -e POSTGRES_PASSWORD=password \ 
-             -e POSTGRES_ROOT_PASSWORD=ekstep@170705 \ 
-             -d postgres
+    docker run --name auth_postgres \ 
+               -e POSTGRES_DATABASE=keycloak \
+               -e POSTGRES_USER=keycloak \
+               -e POSTGRES_PASSWORD=password \ 
+               -e POSTGRES_ROOT_PASSWORD=ekstep@170705 \ 
+               -d postgres
