@@ -39,6 +39,7 @@ The exit code 137(128+9) is due to KILL signal 9. This happens when the containe
 ## 2. Docker swarm worker node is down
 
 Docker worker node shows as down on executing `docker node ls`. 
+
 *Remediation*: SSH into the agent node shown as down and run `sudo service docker restart`
 
 If service restart doesn't resolve the issue, you need to execute commands to make this docker agent join as worker node. Follow the below steps
