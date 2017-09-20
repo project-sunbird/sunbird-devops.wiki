@@ -81,3 +81,15 @@ java.nio.channels.ClosedChannelException
 ```
 
 *Remediation*: Re trigger the job
+
+## 4. Containers within same network are unable to communicate
+
+Eliminate the possibility of configuration issue before trying to remediate using steps below
+
+* Docker Swarm Issue: https://github.com/docker/swarm/issues/2161
+* Remediation:
+  * Restart the container of the service by executing 
+  ```
+   docker service scale <service-name>=0
+   docker service scale <service-name>=<expected-replication>
+  ```
