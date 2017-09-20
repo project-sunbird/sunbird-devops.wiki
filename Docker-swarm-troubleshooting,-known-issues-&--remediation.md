@@ -70,4 +70,14 @@ It could be due to below issue
   ```
   * SSH into swarm master node and execute `docker node ls`. You would see two nodes listed for the worker node where one node shows as down. Copy the `ID` of node shown as down and run `docker node rm <ID>`
 
+## 3. Jenkins job fails while connecting to jenkins slave
 
+For Error
+
+```
+Cannot contact <slave-name>: 
+hudson.remoting.RequestAbortedException:
+java.nio.channels.ClosedChannelException
+```
+
+*Remediation*: Re trigger the job
