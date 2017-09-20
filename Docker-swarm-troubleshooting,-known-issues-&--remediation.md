@@ -1,4 +1,4 @@
-### 1: Service not starting or gets killed often
+## 1. Service not starting or gets killed often
 
 Run the below command in docker swarm master to find cause of the issue
 
@@ -36,5 +36,37 @@ The exit code 137(128+9) is due to KILL signal 9. This happens when the containe
   ```
   * Ensure your application heap size around 1/3rd or 1/2 of the memory reserved. Applications would need memory other heap memory for metadata and other resources
 
+## 2. Docker swarm worker node is down
+
+Docker worker node shows as down on executing `docker node ls`. 
+*Remediation*: SSH into the agent node shown as down and run `sudo service docker restart`
+
+If service restart doesn't resolve the issue, you need to execute commands to make this docker agent join as worker node. Follow the below steps
+
+* SSH into docker swarm master and run `docker swarm join-token worker` and copy the output which looks like `docker swarm join --token <token> <master_address>`
+* SSH into docker swarm worker node and run the copied command above `docker swarm join --token <token> <master_address>`
+* If you get an error as shown below
+
+```
+ops@swarmm-agentpublic-18950373000009:~$ docker swarm join --token SWMTKN-1-41nve2rhdm8rpa3dp93567zkaas0h94y807e6j7n8d8utzu35s-4385lo005rdp3qs395hc4ul3m 172.16.0.5:2377
+Error response from daemon: This node is already part of a swarm. Use "docker swarm leave" to leave this swarm and join another one.
+ops@swarmm-agentpublic-18950373000009:~$ docker swarm leave
+Error response from daemon: context deadline exceeded
+```
+
+It could be due to below issue
+
+#### Know Issue 2.1: Unable to join swarm
+
+* Docker swarm issue: https://github.com/moby/moby/issues/25432#issuecomment-303414091
+* Remediation:
+  * SSH into worker node and run
+  ```
+  sudo cp -r /var/lib/docker/swarm /tmp/swarm-backup
+  sudo service docker stop
+  sudo rm -rf /var/lib/docker/swarm
+  sudo service docker start
+  ```
+  * SSH into swarm master node and execute `docker node ls`. You would see two nodes listed for the worker node where one node shows as down. Copy the `ID` of node shown as down and run `docker node rm <ID>`
 
 
