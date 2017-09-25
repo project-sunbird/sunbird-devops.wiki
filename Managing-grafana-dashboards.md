@@ -10,8 +10,8 @@ Dashboards saved in `dev` environment are pushed to the [grafana-dashboards](htt
 
 ### Import dashboards
 
-You can import grafana dashboards [grafana-dashboards](https://github.com/project-sunbird/grafana-dashboards) repo from to grafana using `Grafana_Dashboards_Import` jenkins job. This job uses the `ansible/roles/grafana-dashboard-import`. 
+You can import dashboards from [grafana-dashboards](https://github.com/project-sunbird/grafana-dashboards) repo to grafana server using `Grafana_Dashboards_Import` jenkins job. This job uses `ansible/roles/grafana-dashboards-import`. 
 
 > NOTE: This will overwrite all the dashboards provided by sunbird. If you have custom graphs, please keep them in separate dashboard to ensure it doesn't get overwritten during import
 
-The asnible role internally uses [wizzy](https://utkarshcmu.github.io/wizzy-site/home/) to achieve this. If you are not familiar with ansible, you can use wizzy directly
+The ansible role internally uses [wizzy](https://utkarshcmu.github.io/wizzy-site/home/) to achieve this. If you are not familiar with ansible, you can use wizzy directly
