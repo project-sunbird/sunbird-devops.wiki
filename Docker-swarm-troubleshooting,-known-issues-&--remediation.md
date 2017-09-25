@@ -36,6 +36,15 @@ The exit code 137(128+9) is due to KILL signal 9. This happens when the containe
   ```
   * Ensure your application heap size around 1/3rd or 1/2 of the memory reserved. Applications would need memory other heap memory for metadata and other resources
 
+#### Know Issue 2.2: `task: non-zero exit (137): dockerexec: unhealthy container`
+
+This occurs if the container health check fails. Docker swarm will stop the unhealthy container and launches a new container till it is healthy. Please check the logs for this service in kibana and understand the root cause and fix the health check endpoint in service
+
+* *Remediation*:
+  * If the health check timeout is small increase the timeout accordingly in deployment scripts
+  * If the health check is failing due to failing upstream without which this service can't work, fix the upstream service issue
+  * If the health check is failing due to failing upstream without which this service can work, ensure health check endpoint doesn't fail due to failing upstream. Have a timeout for external service calls to ensure it doesn't block indefinitely
+
 ## 2. Docker swarm worker node is down
 
 Docker worker node shows as down on executing `docker node ls`. 
