@@ -4,7 +4,9 @@ Welcome to the sunbird-devops wiki!
 
 * Deployment architecture
 * Monitoring
+  * [[ Monitoring overview ]]
 * Logging
+  * [[ Log aggregation overview ]]
   * [[ Log Format for Applications ]]
 * API Manager
   * [[ API Manager: Onboarding new consumer or partner organization ]]
