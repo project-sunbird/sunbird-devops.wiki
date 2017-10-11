@@ -2,7 +2,7 @@ Welcome to the sunbird-devops wiki!
 
 # Table of Content
 
-* Deployment architecture
+* [[ Deployment Architecture ]]
 * Monitoring
   * [[ Monitoring overview ]]
 * Logging
