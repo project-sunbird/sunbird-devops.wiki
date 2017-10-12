@@ -5,6 +5,7 @@ Welcome to the sunbird-devops wiki!
 * Deployment Architecture
   * [[ Learn Docker Swarm ]] - Prerequisite to understand deployment architecture
   * [[ Deployment Architecture Overview ]]
+  * [[ HTTP Request routing ]]
 * Monitoring
   * [[ Monitoring overview ]]
 * Logging
