@@ -7,7 +7,7 @@ Welcome to the sunbird-devops wiki!
   * [[ Deployment Architecture Overview ]]
   * [[ HTTP Request routing ]]
 * Jenkins - Build and Deploy
-  * [[ Sunbird Deployment Pipeline Overview ]]
+  * [[ Sunbird Build and Deployment Pipeline Overview ]]
   * [[ Custom Jenkins slave agents ]] - Advanced Topic
 * Monitoring
   * [[ Monitoring overview ]]
