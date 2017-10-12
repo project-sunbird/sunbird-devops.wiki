@@ -6,6 +6,9 @@ Welcome to the sunbird-devops wiki!
   * [[ Learn Docker Swarm ]] - Prerequisite to understand deployment architecture
   * [[ Deployment Architecture Overview ]]
   * [[ HTTP Request routing ]]
+* Jenkins - Build and Deploy
+  * [[ Sunbird Deployment Pipeline Overview ]]
+  * [[ Custom Jenkins slave agents ]] - Advanced Topic
 * Monitoring
   * [[ Monitoring overview ]]
 * Logging
@@ -17,8 +20,5 @@ Welcome to the sunbird-devops wiki!
 * Docker
   * [[ Awesome Docker ]] -- helpful hints when Dockerising components
   * [[ Docker swarm troubleshooting ]]
-* Jenkins - Build and Deploy
-  * [[ Sunbird Deployment Pipeline Overview ]]
-  * [[ Custom Jenkins slave agents ]]
 * Some helpful links
   * [[Creating Keycloak SSO Server Docker images]]
