@@ -3,7 +3,7 @@ Welcome to the sunbird-devops wiki!
 # Table of Content
 
 * Deployment Architecture
-  * [[ Learn Docker Swarm ]]
+  * [[ Learn Docker Swarm ]] - Prerequisite to understand deployment architecture
   * [[ Deployment Architecture Overview ]]
 * Monitoring
   * [[ Monitoring overview ]]
