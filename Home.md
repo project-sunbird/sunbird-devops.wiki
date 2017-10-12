@@ -6,8 +6,9 @@ Welcome to the sunbird-devops wiki!
   * [[ Learn Docker Swarm ]] - Prerequisite to understand deployment architecture
   * [[ Deployment Architecture Overview ]]
   * [[ HTTP Request routing ]]
-* Jenkins - Build and Deploy
+* Build and Deploy
   * [[ Sunbird Build and Deployment Pipeline Overview ]]
+  * [[ Handling secrets in code ]]
   * [[ Custom Jenkins slave agents ]] - Advanced Topic
 * Monitoring
   * [[ Monitoring overview ]]
