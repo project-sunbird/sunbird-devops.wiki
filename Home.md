@@ -8,6 +8,7 @@ Welcome to the sunbird-devops wiki!
   * [[ HTTP Request routing ]]
 * Build and Deploy
   * [[ Sunbird Build and Deployment Pipeline Overview ]]
+  * [[ Devops code structure ]]
   * [[ Handling secrets in code ]]
   * [[ Custom Jenkins slave agents ]] - Advanced Topic
 * Monitoring
