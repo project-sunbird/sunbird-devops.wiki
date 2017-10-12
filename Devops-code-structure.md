@@ -1,6 +1,6 @@
 * TODO: Add code structure here
 
-### service deploy script flow
+### Service deploy script flow
 
 [[ images/Sunbird service deploy script flow.png ]]
 
