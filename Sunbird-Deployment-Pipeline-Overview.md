@@ -32,11 +32,11 @@ Sunbird component images are versioned (e.g. 0.0.1) and each version is further 
 [Link](https://docs.google.com/drawings/d/1SUYRlKbOzJkrGMDeyhxpPC2gHzkkIKf0kA3mc5Th7xc/edit)
 Sunbird services have the following stages in build pipeline:
 1. `Build`: This stage compiles, runs unit and integration tests. It produces a docker image as an artifact which all the steps pass.
-2. `Push to Image Registry`: This stage pushes the image that was built in previous stage to Docker Hub. It also tags the image as `bronze`.
-3. `Deploy to DEV`: This stage is manually triggered and it deploys the service to DEV environment. It deploys the latest bronze image.
-4. `Tag as Silver`: This stage is manually triggered and it stamps the image that is deployed on DEV as of `silver` quality. Please see the guidelines above before stamping the image as silver.
-5. `Deploy to STAGING`: This stage is manually triggered and it deploys the service to STAGING environment. It deploys the latest silver image.
-6. `Tag as Gold`: This stage is manually triggered and it stamps the image that is deployed on DEV as of `gold` quality. Please see the guidelines above before stamping the image as silver.
+2. `Push to Image Registry`: This stage pushes the image that was built in previous stage to Docker Hub and tags the image as `bronze`. It also publishes jenkins artefact which contains image metadata (name, version, etc), as `metadata.json`.
+3. `Deploy to DEV`: This stage is manually triggered and it deploys the service to DEV environment. It deploys the latest bronze image. It reads the `metadata.json` from previous stage to get the version of the image that needs to be deployed. It also publishes `metadata.json` for the next stage to consume.
+4. `Tag as Silver`: This stage is manually triggered and it stamps the image that is deployed on DEV as of `silver` quality (uses metadata.json from previous stage to determine the image version). Please see the guidelines above before stamping the image as silver. It also publishes `metadata.json` for the next stage to consume.
+5. `Deploy to STAGING`: This stage is manually triggered and it deploys the service to STAGING environment. It reads the `metadata.json` from previous stage to get the version of the image that needs to be deployed. It also publishes `metadata.json` for the next stage to consume.
+6. `Tag as Gold`: This stage is manually triggered and it stamps the image that is deployed on STAGING as of `gold` quality (uses metadata.json from previous stage to determine the image version). Please see the guidelines above before stamping the image as gold.
 
 #### Footnotes
 [1] For cases where installing dependencies as part of the job run is not possible, a custom image could be built with the required dependencies and this could be used to run a Jenkins agent service where the jobs run. More details could be found in this [wiki](https://github.com/project-sunbird/sunbird-commons/wiki/Custom-Jenkins-slave-agents).
