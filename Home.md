@@ -17,6 +17,7 @@ Welcome to the sunbird-devops wiki!
   * [[ Managing grafana dashboards ]]
   * [[ Monitoring nginx requests ]]
   * [[ Monitoring kong requests ]]
+  * [[ Monitoring kong cluster status ]]
 * Logging
   * [[ Log aggregation overview ]]
   * [[ Log Format for Applications ]]
