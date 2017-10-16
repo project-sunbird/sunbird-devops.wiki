@@ -46,3 +46,11 @@ Sunbird service deployment happens as follows:
 - It then creates the necessary configs, secrets, stack files to deploy the service.
 - Runs stack deploy.
 - The stack deploy will start the corresponding service in Docker swarm agents as per the stack definition (image, replications, resource constraints, etc).
+
+### Custom images
+- Custom images of open-source libraries/tools – like nginx, kong, etc – are present in [images](https://github.com/project-sunbird/sunbird-devops/tree/master/images) directory.
+- Customizing an image involved the following (illustration uses the sunbird proxy image created using nginx):
+  - [`Dockerfile`](https://github.com/project-sunbird/sunbird-devops/tree/master/images/proxy/Dockerfile): Defines how the image should be built.
+  - [`Jenkinsfile.build`](https://github.com/project-sunbird/sunbird-devops/blob/master/images/proxy/Jenkinsfile.build): Jenkins pipeline script which uses the docker file to build the image and upload it to docker hub.
+  - [`Jenkinsfile.silver`](https://github.com/project-sunbird/sunbird-devops/blob/master/images/proxy/Jenkinsfile.silver): Jenkins pipeline script which tags the specified version of the image as [`silver`](https://github.com/project-sunbird/sunbird-devops/wiki/Sunbird-Build-and-Deployment-Pipeline-Overview#sunbird-image-tags-and-quality).
+  - [`Jenkinsfile.gold`](https://github.com/project-sunbird/sunbird-devops/blob/master/images/proxy/Jenkinsfile.gold): Jenkins pipeline script which tags the specified version of the image as [`gold`](https://github.com/project-sunbird/sunbird-devops/wiki/Sunbird-Build-and-Deployment-Pipeline-Overview#sunbird-image-tags-and-quality).
