@@ -14,6 +14,7 @@ Welcome to the sunbird-devops wiki!
 * Monitoring
   * [[ Prometheus overview ]]
   * [[ Monitoring overview ]]
+  * [[ Managing grafana dashboards ]]
 * Logging
   * [[ Log aggregation overview ]]
   * [[ Log Format for Applications ]]
