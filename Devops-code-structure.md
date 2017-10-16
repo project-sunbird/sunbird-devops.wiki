@@ -8,8 +8,8 @@ Sunbird devops is split across two repositories, one public and one private.
   + [Docker Image scripts](https://github.com/project-sunbird/sunbird-devops/tree/master/images).
   + [Azure ACS engine scripts](https://github.com/project-sunbird/sunbird-devops/tree/master/cloud/azure/arm) which help in setting up Docker swarm on Azure.
 - Private repo
-  + [Ansible inventories](https://github.com/ekstep/sunbird-devops/tree/master/ansible/inventories)
-  + [Deployment pipeline scripts](https://github.com/ekstep/sunbird-devops/tree/master/pipelines)
+  + [Ansible inventories](https://github.com/ekstep/sunbird-devops/tree/master/ansible/inventories).
+  + [Deployment pipeline scripts](https://github.com/ekstep/sunbird-devops/tree/master/pipelines).
 
 
 ### Service deploy script flow
