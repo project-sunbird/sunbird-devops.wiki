@@ -13,16 +13,18 @@ Sunbird devops is split across two repositories.
 
 ### Ansible Inventory structure
 
-Following inventory structure is used.
+Following inventory structure is used:
 
 ```shell
 `-- inventories
-    `-- dev  #name of the environment
+    `-- {env}  #name of the environment
     |   `-- group_vars
-    |   |   `-- dev-es.yml  # DEV ES specific vars
-    |   |   `-- dev.yml  # DEV specific vars
+    |   |   `-- {env}-es.yml  # ES specific variables
+    |   |   `-- ...
+    |   |   `-- ...
+    |   |   `-- {env}.yml  # Variables
     |   `-- hosts  # Ansible inventory definition
-    |   `-- secrets.yml  # DEV secrets, encrypted using Ansible vault
+    |   `-- secrets.yml  # Secrets, encrypted using Ansible vault
 ```
 
 Default values for variables should be put in `{role}/defaults/main.yml`.
