@@ -12,6 +12,7 @@ Welcome to the sunbird-devops wiki!
   * [[ Handling secrets in code ]]
   * [[ Custom Jenkins slave agents ]] - Advanced Topic
 * Monitoring
+  * [[ Prometheus overview ]]
   * [[ Monitoring overview ]]
 * Logging
   * [[ Log aggregation overview ]]
