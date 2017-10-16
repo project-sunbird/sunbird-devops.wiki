@@ -1,3 +1,5 @@
+Please read through https://prometheus.io/docs/introduction/overview/ to understand basic concepts of prometheus
+
 #### Simple view of prometheus
 
 [[ images/Simple-Prometheus-Architecture.png ]]
