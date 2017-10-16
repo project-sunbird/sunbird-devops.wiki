@@ -7,6 +7,8 @@ Following open-source tools/frameworks have been used
 - Ansible
 - Docker Hub (Image Registry)
 
+Please try these [guided tours](https://jenkins.io/doc/pipeline/tour/getting-started/#prerequisites) to learn about Jenkins.
+
 #### Jenkins Setup Architecture
 [[images/Sunbird Deployment Pipeline Architecture.jpg|alt=pipeline-architecture]]
 [Link](https://docs.google.com/drawings/d/1ICxnRwfxa5Rnmu4ow0Y2ay7RL0c3UQ3yP4qgxB0WpxU/edit)
