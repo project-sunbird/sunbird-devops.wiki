@@ -29,8 +29,20 @@ Following inventory structure is used:
 
 Default values for variables should be put in `{role}/defaults/main.yml`.
 
+### Deployment Pipeline scripts
+- Sunbird environments are managed using Jenkins.
+- Pipeline scripts for various tasks ranging from deployment, taking DB backups to purging old logs, etc.
+- [This wiki](https://github.com/project-sunbird/sunbird-devops/wiki/Sunbird-Build-and-Deployment-Pipeline-Overview#build-pipeline) explains how the Sunbird CI pileline has been setup using Jenkins.
+
 ### Service deploy script flow
 
 [[ images/Sunbird service deploy script flow.png ]]
 
 Image: [Edit Link](https://docs.google.com/drawings/d/1klEw7aN0Y0jSmSlUoZdATLwQQ9PnN-6-cXi_MrrQDIc/edit)
+
+Sunbird service deployment happens as follows:
+- When a service deployment is triggered, Jenkins slave runs the corresponding ansible playbook.
+- The playbook connects to Docker swarm manager over SSH.
+- It then creates the necessary configs, secrets, stack files to deploy the service.
+- Runs stack deploy.
+- The stack deploy will start the corresponding service in Docker swarm agents as per the stack definition (image, replications, resource constraints, etc).
