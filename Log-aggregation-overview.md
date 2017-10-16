@@ -15,11 +15,22 @@ Please try this simple walkthrough tutorial to get hands on experience on log ag
 
 Image : [Edit Link](https://docs.google.com/drawings/d/1JHQStdRTlvfxfQ-C6mlf9iEC6diaT0QagdN6XU1EIkI/edit)
 
+### Logstash setup
+
+* Logstash is run as a service inside the docker swarm
+* Logstash service is run with [syslog input plugin](https://www.elastic.co/guide/en/logstash/current/plugins-inputs-syslog.html) which enables logstash to acts as syslog server
+* Logstash's syslog port is published in swarm and this available on swarm worker nodes. There is a internal TCP load balancer for all the worker nodes. This load balancer exposes logstash to services outside the swarm
+
 ### Collecting logs from containers in docker swarm
 
-* Logspout is run on all worker nodes by running as [global replication mode](https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/#replicated-and-global-services) in docker swarm
+* Logspout is run on all worker nodes by deploying it as [global replication mode] service (https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/#replicated-and-global-services) in docker swarm
 * Logspout container on each server communicates to docker engine using docker APIs and fetches logs from all containers running on its host server
-* Logstash is run as a service inside the docker swarm
-* Logstash service is run with syslog input plugin which enables logstash to acts as syslog server
-* Logspout pushes the logs to Logstash using syslog protocol
-* Logstash parses logs to structure the data and pushes structured logs to elasticsearch
+> Note: `docker service logs` or `docker logs` returns logs written to `stdout` and `stderr`. Hence all the services / containers running inside docker swarm should have logs written to `stdout` for informational logs and `stderr` for error logs
+* Logspout pushes the logs to Logstash using syslog protocol. Example config `syslog+tcp://logger_logstash:51415`
+* Logstash parses logs to structure the data and pushes the structured logs to elasticsearch
+
+### Collecting logs from services outside docker swarm
+
+* Services running outside the swarm (stateful service like databases) should have logs directed to `/var/syslog`
+* Filebeat installed on all servers is configured to fetch logs from `/var/syslog` and push to logstash
+* Logstash parses logs to structure the data and pushes the structured logs to elasticsearch
