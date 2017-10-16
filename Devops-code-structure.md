@@ -11,6 +11,17 @@ Sunbird devops is split across two repositories, one public and one private.
   + [Ansible inventories](https://github.com/ekstep/sunbird-devops/tree/master/ansible/inventories).
   + [Deployment pipeline scripts](https://github.com/ekstep/sunbird-devops/tree/master/pipelines).
 
+### Ansible Inventory structure
+
+```shell
+`-- inventories
+    `-- dev  #name of the environment
+    |   `-- group_vars
+    |   |   `-- dev-es.yml  # DEV ES specific vars
+    |   |   `-- dev.yml  # DEV specific vars
+    |   `-- hosts  # Ansible inventory definition
+    |   `-- secrets.yml  # DEV secrets, encrypted using Ansible vault
+```
 
 ### Service deploy script flow
 
