@@ -4,8 +4,9 @@
   * [Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html) : Log storage and search APIs
   * [Logstash](https://www.elastic.co/guide/en/logstash/current/index.html): Transforms logs into structured data to be stored in elsticsearch
   * [Kibana](https://www.elastic.co/guide/en/kibana/current/index.html): UI to search logs and visualise data
-* [Logspout](https://github.com/gliderlabs/logspout): collecting logs from containers
-* [Filebeat](https://www.elastic.co/guide/en/beats/filebeat/current/index.html): collecting logs from VMs
+* [Logspout](https://github.com/gliderlabs/logspout): Ship logs from containers
+* [Filebeat](https://www.elastic.co/guide/en/beats/filebeat/current/index.html): Ship logs from VMs
+* [Oauth proxy](https://github.com/bitly/oauth2_proxy): Google auth for accessing kibana
 
 Please try this simple walkthrough tutorial to get hands on experience on log aggregation https://botleg.com/stories/log-management-of-docker-swarm-with-elk-stack/
 
