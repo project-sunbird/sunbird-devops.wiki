@@ -19,6 +19,7 @@ Welcome to the sunbird-devops wiki!
 * API Manager
   * [[ API Manager: Onboarding new consumer or partner organization ]]
   * [[ API Manager: Overriding rate limits at consumer level ]]
+  * [Partner Organization : Onboarding API consumer & generating JWT token](https://github.com/project-sunbird/sunbird-commons/wiki/Partner-Organization-:-Onboarding-API-consumer-&-generating-JWT-token)
 * Docker
   * [[ Awesome Docker ]] -- helpful hints when Dockerising components
   * [[ Docker swarm troubleshooting ]]
