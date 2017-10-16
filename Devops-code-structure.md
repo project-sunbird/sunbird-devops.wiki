@@ -1,7 +1,7 @@
 ### Ansible Structure
 
-Sunbird devops is split across two repositories, one public and one private. 
-- Public repo
+Sunbird devops is split across two repositories. 
+- [Public repo](https://github.com/project-sunbird/Sunbird-devops/)
   + [Ansible roles](https://github.com/project-sunbird/sunbird-devops/tree/master/ansible/roles).
   + [Ansible playbooks](https://github.com/project-sunbird/sunbird-devops/tree/master/ansible).
   + [Simple deployment scripts](https://github.com/project-sunbird/sunbird-devops/tree/master/deploy).
