@@ -35,7 +35,7 @@ Consumer onboarding is automated via ansible and triggered via jenkins jobs by n
 * Search for consumer to remove in `kong_consumers` array
 * Change the `state` to `absent`. Example
 ```
-  - username: <consumer-to-be-removed> 
+  - username: <consumer-to-be-removed>
     state: absent
 ```
 * Run the jenkins job <env_name>/AM_Onboard_Consumers

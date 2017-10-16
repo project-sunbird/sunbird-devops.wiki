@@ -1,4 +1,4 @@
-`Note:` If you don't have a SSL certificate and would like to get started with Sunbird deployment then you could generate a Self-signed certificate by following the steps in this [wiki](https://github.com/project-sunbird/sunbird-commons/wiki/Generating-a-self-signed-certificate).
+`Note:` If you don't have a SSL certificate and would like to get started with Sunbird deployment then you could generate a Self-signed certificate by following the steps in this [wiki](https://github.com/project-sunbird/sunbird-devops/wiki/Generating-a-self-signed-certificate).
 
 SSL certificates for Sunbird Proxy service are configured via the variables `proxy_site_key` and `proxy_site_crt`.
 
