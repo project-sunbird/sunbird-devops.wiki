@@ -29,8 +29,16 @@ Image : [Edit Link](https://docs.google.com/drawings/d/1JHQStdRTlvfxfQ-C6mlf9iEC
 * Logspout pushes the logs to Logstash using syslog protocol. Example config `syslog+tcp://logger_logstash:51415`
 * Logstash parses logs to structure the data and pushes the structured logs to elasticsearch
 
+[[ images/logspout-logstash-elasticsearch-kibana.png ]]
+
+Image Source: https://jujucharms.com/u/lazypower/logspout/
+
 ### Collecting logs from services outside docker swarm
 
 * Services running outside the swarm (stateful service like databases) should have logs directed to `/var/syslog`
 * Filebeat installed on all servers is configured to fetch logs from `/var/syslog` and push to logstash
 * Logstash parses logs to structure the data and pushes the structured logs to elasticsearch
+
+[[ images/filebeat-logstash-elasticsearch-kibana.png ]]
+
+Image Source: https://logz.io/blog/filebeat-vs-logstash/
