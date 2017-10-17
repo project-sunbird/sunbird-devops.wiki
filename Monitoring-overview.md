@@ -14,6 +14,13 @@ Look at [[ Prometheus overview ]] for high level view
 
 Image: [Edit Link](https://docs.google.com/drawings/d/1XKsZ-9qQ1SSG-z0vIiNyRcyoEg7SdSMUvKXKEvNUaDE/edit)
 
+### Deployment strategy
+
+* The monitoring components listed above are deployed as a service in docker swarm. 
+* These services store data on disk. A Directory from swarm agent node is mounted as a volume inside container so that data is not lost when container restarts
+* We have labelled the swarm agents to ensure these services always start on the same worker node
+
+
 ### Monitoring servers
 
 [Node exporter](https://github.com/prometheus/node_exporter) is used for exposing host metrics like cpu, memory, disk, network etc
