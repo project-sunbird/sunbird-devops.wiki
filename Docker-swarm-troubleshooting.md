@@ -51,6 +51,8 @@ Docker worker node shows as down on executing `docker node ls`.
 
 *Remediation*: SSH into the agent node shown as down and run `sudo service docker restart`
 
+> If you are unable to SSH into server, you would have to restart the server azure portal
+
 If service restart doesn't resolve the issue, you need to execute commands to make this docker agent join as worker node. Follow the below steps
 
 * SSH into docker swarm master and run `docker swarm join-token worker` and copy the output which looks like `docker swarm join --token <token> <master_address>`
