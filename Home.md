@@ -14,7 +14,9 @@ Welcome to the sunbird-devops wiki!
 * Monitoring
   * [[ Prometheus overview ]]
   * [[ Monitoring overview ]]
+  * [[ Monitoring API and TCP endpoints ]]
   * [[ Managing grafana dashboards ]]
+  * [[ Team based monitoring alert notification emails ]]
   * [[ Monitoring nginx requests ]]
   * [[ Monitoring kong requests ]]
   * [[ Monitoring kong cluster status ]]
