@@ -31,6 +31,10 @@ Image: [Edit Link](https://docs.google.com/drawings/d/1XKsZ-9qQ1SSG-z0vIiNyRcyoE
 
 Image Source: https://stefanprodan.com/2016/a-monitoring-solution-for-docker-hosts-containers-and-containerized-services/
 
+### Monitoring services
+
+Prometheus community has lot of open source [exporters](https://prometheus.io/docs/instrumenting/exporters/#other-monitoring-systems) for monitoring well known use cases. Sunbird has few homegrown [exporters](https://github.com/project-sunbird?q=exporter) for few advanced cases
+
 ### Discovering services inside docker swarm
 
 Each service deployed in docker swarm would have DNS entry for 
