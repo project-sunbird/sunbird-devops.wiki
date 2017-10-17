@@ -4,7 +4,9 @@
 
 Image: [Edit link](https://docs.google.com/drawings/d/1uaoyWxdWkVXbpUiWkuWJlLyA45i5jaX1Q68s85e9FAg/edit)
 
-Kong cluster status API returns response
+## Process
+
+* Kong [cluster status API](https://getkong.org/docs/0.9.x/admin-api/#retrieve-cluster-status) returns response
 
 ```json
 {
@@ -26,10 +28,10 @@ Kong cluster status API returns response
 }
 ```
 
-[Jsonpath exporter](https://github.com/project-sunbird/prometheus-jsonpath-exporter) is configured as
+* [Jsonpath exporter](https://github.com/project-sunbird/prometheus-jsonpath-exporter) is configured as
 
 ```yml
-json_data_url: http://kong:8001/cluster/status
+json_data_url: http://kong:8001/cluster
 metric_name_prefix: kong_cluster # All metric names will be prefixed with this value
 metrics:
 - name: total_nodes # Final metric name will be kong_cluster_total_nodes
