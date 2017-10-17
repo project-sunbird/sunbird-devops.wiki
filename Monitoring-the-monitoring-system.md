@@ -31,3 +31,9 @@ Image: [Edit Link](https://docs.google.com/drawings/d/12iSL6yDl6jtxsYUiIHEl1vDB_
 
 * External monitoring services like https://uptimerobot.com/ or https://www.pingdom.com/ is configured to check one or more HTTP endpoints like portal root url
 * This setup covers failure scenarios **SC3** listed above
+
+## Alternatives
+
+* [DeadmanSnitch](https://deadmanssnitch.com): In this case prometheus and alert manager should made to periodically ping DeadmanSnitch. If the DeadmanSnitch doesn't receive ping from these services, it will raise an alert. Drawbacks are
+  * Complexity needed in making prometheus and alert manager ping periodically DeadmanSnitch
+  * There only [paid plans](https://deadmanssnitch.com/plans)
