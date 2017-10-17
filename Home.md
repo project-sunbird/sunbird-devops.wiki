@@ -27,7 +27,8 @@ Welcome to the sunbird-devops wiki!
   * [[ API Manager: Overriding rate limits at consumer level ]]
   * [Partner Organization : Onboarding API consumer & generating JWT token](https://github.com/project-sunbird/sunbird-commons/wiki/Partner-Organization-:-Onboarding-API-consumer-&-generating-JWT-token)
 * Docker
-  * [[ Awesome Docker ]] -- helpful hints when Dockerising components
   * [[ Docker swarm troubleshooting ]]
+  * [Docker swarm networking](https://success.docker.com/Architecture/Docker_Reference_Architecture%3A_Designing_Scalable%2C_Portable_Docker_Container_Networks)
+  * [[ Awesome Docker ]] -- helpful hints when Dockerising components
 * Some helpful links
   * [[Creating Keycloak SSO Server Docker images]]
