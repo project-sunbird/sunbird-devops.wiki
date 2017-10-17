@@ -1,5 +1,7 @@
 [Blackbox exporter](https://github.com/prometheus/blackbox_exporter) is for monitoring API and TCP endpoints. Please checkout examples of [blackbox exporter modules](https://github.com/prometheus/blackbox_exporter/blob/master/example.yml)
 
+Sunbird's blackbox_exporter modules are defined in [`blackboxconfig.yml`](https://github.com/project-sunbird/sunbird-devops/blob/e7055bf84e11d33b138e17b8fe4aaf8173f02fc3/ansible/roles/stack-monitor/templates/blackboxconfig.yml#L1)
+
 ### Monitoring APIs
 
 APIs are monitored using `http` modules
