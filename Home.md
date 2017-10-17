@@ -18,6 +18,7 @@ Welcome to the sunbird-devops wiki!
   * [[ Monitoring nginx requests ]]
   * [[ Monitoring kong requests ]]
   * [[ Monitoring kong cluster status ]]
+  * [[ Monitoring the monitoring system ]]
 * Logging
   * [[ Log aggregation overview ]]
   * [[ Log Format for Applications ]]
