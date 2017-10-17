@@ -52,3 +52,5 @@ nginx_response_time{quantile="0.5"}	0.004
 nginx_response_time{quantile="0.9"}	0.069
 nginx_response_time{quantile="0.99"}	0.098
 ```
+
+* Prometheus periodically scrapes metrics from statsd exporter
