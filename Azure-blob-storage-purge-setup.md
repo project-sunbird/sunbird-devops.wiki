@@ -56,4 +56,4 @@ Azure logic apps are used for deleting old files in azure blob storage. If there
 * Click on clone and enter new name
 * Click on save
 * Click on the new logic app and click "Edit"
-* Change the folder to new folder containing files to be deleted
+* In "List blob" stage, change the folder to new folder containing files to be deleted
