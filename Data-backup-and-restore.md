@@ -14,10 +14,12 @@ We follow a common backup, restore and purging process for all data
 
 ## Purging Process
 
-*Pending Implementation: Currently data is retained for ever for most backups*
-
-* Purging of backup is schedules via jenkins jobs `*_Purge`
+* Purging of backup in azure blob storage is scheduled using [azure logic app](https://sameeraman.wordpress.com/2017/08/25/logic-apps-delete-files-older-than-x-days-from-a-blob-storage/). The steps are listed in [[ Azure blob storage purge setup ]]
 * Backup data is retained for 30 days by default
+* Purging has been setup for postgresql, cassandra and jenkins. 
+* Elasticsearch does incremental backup and snapshots, hence no purging is required
+* Mongodb will removed soon, hence no purging has been setup
+
 
 ## Databases
 
