@@ -4,6 +4,7 @@
 
 [[ images/azure-blob-purge/resource-group-selection.png ]]
 
+* Click on resource group
 * Click on "+ Add" 
 * Search "Logic App"
 
