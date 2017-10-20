@@ -13,14 +13,14 @@ Azure logic apps are used for deleting old files in azure blob storage. If there
 [[ images/azure-blob-purge/add-logic-app.png ]]
 
 * Select "Logic App" and click "Create"
-* Enter name of logic app. Example: `sunbird-postgresql-backup-purge-dev`
+* Enter name of logic app. Example: `sunbird-postgresql-backup-purge-staging`
 * Select appropriate location. Example: `Central India`
 * Click on "Create" and wait for deployment to succeed
 
 [[ images/azure-blob-purge/enter-logic-app-details.png ]]
 
 * Go to resource group selected above example: `sunbird-db-backups-staging`
-* Click on logic app created above example: `sunbird-postgresql-backup-purge-dev`. This will open logic app design template selection page
+* Click on logic app created above example: `sunbird-postgresql-backup-purge-staging`. This will open logic app design template selection page
 * Scroll down to find "Delete old Azure blobs", click on it and click "use this template"
 
 [[ images/azure-blob-purge/logic-app-designer-template-selection.png ]]
@@ -57,4 +57,3 @@ Azure logic apps are used for deleting old files in azure blob storage. If there
 * Click on save
 * Click on the new logic app and click "Edit"
 * Change the folder to new folder containing files to be deleted
-
