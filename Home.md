@@ -34,5 +34,6 @@ Welcome to the sunbird-devops wiki!
   * [[ Awesome Docker ]] -- helpful hints when Dockerising components
 * Operation
   * [[ Azure sendgrid email accounts ]]
+  * [[ Data backup and restore ]]
 * Some helpful links
   * [[Creating Keycloak SSO Server Docker images]]
