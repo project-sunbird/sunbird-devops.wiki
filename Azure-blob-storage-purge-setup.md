@@ -1,3 +1,5 @@
+Please read [backup and purge process](https://github.com/project-sunbird/sunbird-devops/wiki/Data-backup-and-restore#purging-process) for context
+
 Azure logic apps are used for deleting old files in azure blob storage. If there is no existing logic app in the resource group where you want to delete files, [add a new logic app](#adding-new-purge-logic-app-in-a-resource-group), else [clone the existing logic app](#cloning-purge-logic-app-in-a-resource-group) using steps mentioned below
 
 ## Adding new purge logic app in a resource group
