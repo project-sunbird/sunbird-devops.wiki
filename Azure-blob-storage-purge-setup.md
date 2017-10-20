@@ -1,4 +1,4 @@
-Azure logic apps are used for deleting old files in azure blob storage. If there is no existing logic app in the resource group where you want to delete files, add a new logic, else clone the existing logic app using steps mentioned below
+Azure logic apps are used for deleting old files in azure blob storage. If there is no existing logic app in the resource group where you want to delete files, [add a new logic app](#adding-new-purge-logic-app-in-a-resource-group), else [clone the existing logic app](#cloning-purge-logic-app-in-a-resource-group) using steps mentioned below
 
 ## Adding new purge logic app in a resource group
 
