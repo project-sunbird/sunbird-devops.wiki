@@ -35,5 +35,6 @@ Welcome to the sunbird-devops wiki!
 * Operation
   * [[ Azure sendgrid email accounts ]]
   * [[ Data backup and restore ]]
+  * [[ Azure blob storage purge setup ]]
 * Some helpful links
   * [[Creating Keycloak SSO Server Docker images]]
