@@ -39,5 +39,7 @@ Welcome to the sunbird-devops wiki!
   * [[ Data backup and restore ]]
   * [[ Azure blob storage purge setup ]]
   * [[ Docker swarm data prune ]]
+  * [[ Adding a new user or database in postgres ]]
+  * [[ Postgres replication setup and failover ]]
 * Some helpful links
   * [[Creating Keycloak SSO Server Docker images]]
