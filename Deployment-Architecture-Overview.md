@@ -22,5 +22,5 @@ Image: [Edit Link](https://docs.google.com/drawings/d/1wFU5zM-4EgAI8jyWQKyzgjfPW
 
 ## Architecture diagram
 
-[[ images/Sunbird deployment architecture.jpg ]]
+[[ images/Sunbird deployment architecture.png ]]
 
