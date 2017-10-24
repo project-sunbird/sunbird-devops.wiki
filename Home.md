@@ -31,6 +31,7 @@ Welcome to the sunbird-devops wiki!
 * Docker
   * [[ Docker swarm troubleshooting ]]
   * [Docker swarm networking](https://success.docker.com/Architecture/Docker_Reference_Architecture%3A_Designing_Scalable%2C_Portable_Docker_Container_Networks)
+  * [[ Creating automated build on docker hub to build docker images from github repo ]]
   * [[ Awesome Docker ]] -- helpful hints when Dockerising components
 * Operation
   * [[ Azure sendgrid email accounts ]]
