@@ -16,6 +16,8 @@ Image: [Edit Link](https://docs.google.com/drawings/d/1cXjpQ6ck1rRrTHCC953zftP_M
 
 [[ images/Sunbird deployment environments.png ]]
 
+Image: [Edit Link](https://docs.google.com/drawings/d/1wFU5zM-4EgAI8jyWQKyzgjfPWV3e03PXXNw-H811GSE/edit)
+
 > Note: Jenkins slaves are run inside each environment. Please look at build and pipeline docs for details
 
 ## Architecture diagram
