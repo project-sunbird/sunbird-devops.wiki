@@ -24,6 +24,7 @@ Welcome to the sunbird-devops wiki!
 * Logging
   * [[ Log aggregation overview ]]
   * [[ Log Format for Applications ]]
+  * [[ Log purging ]]
 * API Manager
   * [[ API Manager: Onboarding new consumer or partner organization ]]
   * [[ API Manager: Overriding rate limits at consumer level ]]
