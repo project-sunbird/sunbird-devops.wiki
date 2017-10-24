@@ -8,9 +8,9 @@ Image: [Edit Link](https://docs.google.com/drawings/d/1cXjpQ6ck1rRrTHCC953zftP_M
 
 * Docker swarm is the orchestration engine chosen for running containers. Docker swarm is simpler and easier to learn compared to kubernetes as it has APIs similar to other docker tools like docker compose.
 * All the stateless services are run as docker containers inside swarm
-> Keycloak is an exception, due to challenges faced in dockerizing keycloak
+> Note: Keycloak is an exception, due to challenges faced in dockerizing keycloak
 * All stateful services like databases are run on VMs directly
-> Monitoring services prometheus and grafana are an exception as it was easier manager services using service discovery provided by docker swarm
+> Note: Monitoring services - prometheus & grafana are an exception as it is easier to monitor the services using service discovery provided by docker swarm
 
 ## Deployment environments view
 
