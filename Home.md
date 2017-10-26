@@ -11,6 +11,8 @@ Welcome to the sunbird-devops wiki!
   * [[ Devops code structure ]]
   * [[ Handling secrets in code ]]
   * [[ Custom Jenkins slave agents ]] - Advanced Topic
+  * [Configuring slack alerts](https://support.cloudbees.com/hc/en-us/articles/226460047-How-do-I-configure-Slack-Plugin-
+) - External link
 * Monitoring
   * [[ Prometheus overview ]]
   * [[ Monitoring overview ]]
