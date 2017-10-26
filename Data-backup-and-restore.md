@@ -6,6 +6,22 @@ We follow a common backup, restore and purging process for all data
 * Backup jobs run once every day `@midnight`
 * Data backup is compressed and uploaded to Azure blob storage for long term storage
 
+#### Databases
+
+Data stored in following databases are periodically backed up using process mentioned above
+
+* Postgresql - Full DB backup us taken using `postgresql-backup` role which uses `pg_dump_all` internally.
+* ElasticSearch - [Snapshot](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-snapshots.html#_snapshot) based backups are stored in azure using [azure repository plugin]. Uses ansible role `es-azure-snapshot`
+ (https://www.elastic.co/guide/en/elasticsearch/plugins/5.6/repository-azure.html)
+* Cassandra - Full DB backups taken using ansible role `cassandra-backup` 
+* MongoDB - Full DB backups taken using ansible role `mongo-backup`
+
+#### Jenkins
+
+* Jenkins [thin backup plugin](https://wiki.jenkins.io/display/JENKINS/thinBackup) is used for jenkins backup. 
+* This plugin is scheduled to run @midnight. It saves a new backup folder for each backup
+* The `Jenkins_Backup` job compresses latest backup folder and uploads to azure blob storage. This is scheduled to run every day
+
 ## Restore Process
 
 * Restore from backup can be done via `*_Restore` jenkins jobs. These jobs run respective `*-restore` ansible roles in this repo
@@ -21,18 +37,4 @@ We follow a common backup, restore and purging process for all data
 * Mongodb will removed soon, hence no purging has been setup
 
 
-## Databases
-
-Data stored in following databases are periodically backed up using process mentioned above
-
-* Postgresql
-* ElasticSearch
-* Cassandra
-* MongoDB
-
-## Jenkins
-
-* Jenkins [thin backup plugin](https://wiki.jenkins.io/display/JENKINS/thinBackup) is used for jenkins backup. 
-* This plugin is scheduled to run @midnight. It saves a new backup folder for each backup
-* The `Jenkins_Backup` job compresses latest backup folder and uploads to azure blob storage. This is scheduled to run every day
 
