@@ -27,6 +27,7 @@ Welcome to the sunbird-devops wiki!
   * [[ Log aggregation overview ]]
   * [[ Log Format for Applications ]]
   * [[ Log purging ]]
+  * [[ Managing kibana oauth access ]]
 * API Manager
   * [[ API Manager: Onboarding new consumer or partner organization ]]
   * [[ API Manager: Overriding rate limits at consumer level ]]
