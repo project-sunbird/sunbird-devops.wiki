@@ -28,6 +28,20 @@ Data stored in following databases are periodically backed up using process ment
 * Restore jobs take `backup_name` as parameter to decide backup from which time should be restored
 * Restore job are run on demand
 
+#### Databases
+
+These backups are stored in azure resource group `<env>-db-backups`. There will be a storage account by name `<env>dbbackups` which will have container(folder) for each backup
+
+* Postgresql - Name of the backup to restore can be found in container `postgresql-backup`
+* ElasticSearch - Name of the backup to restore can be found in console logs of 'Elasticsearch_Backup' job
+> Note: Alternatively you can get snapshot name by looking at last snapshot from API response of `curl --silent 10.10.3.7:9200/_snapshot/azurebackup/_all | jq . | less`
+* Cassandra - Name of the backup to restore can be found in container `cassandra-backup`
+* MongoDB - Name of the backup to restore can be found in container `mongodb-backup`
+
+#### Jenkins
+
+These backups are stored in azure resource group `admin-backups`. There will be a storage account by name `adminbackups`. Name of the backup to restore can be found in container `jenkins-backup`
+
 ## Purging Process
 
 * Purging of backup in azure blob storage is scheduled using [azure logic app](https://sameeraman.wordpress.com/2017/08/25/logic-apps-delete-files-older-than-x-days-from-a-blob-storage/). The steps are listed in [[ Azure blob storage purge setup ]]
@@ -35,6 +49,4 @@ Data stored in following databases are periodically backed up using process ment
 * Purging has been setup for postgresql, cassandra and jenkins. 
 * Elasticsearch does incremental backup and snapshots, hence no purging is required
 * Mongodb will removed soon, hence no purging has been setup
-
-
 
