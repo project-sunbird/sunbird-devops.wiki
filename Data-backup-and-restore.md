@@ -30,7 +30,7 @@ Data stored in following databases are periodically backed up using process ment
 
 #### Databases
 
-These backups are stored in azure resource group `<env>-db-backups`. There will be a storage account by name `<env>dbbackups` which will have container(folder) for each backup
+These backups are stored in azure resource group `<env>-db-backups`. There will be a storage account by name `backups<env>` which will have container(folder) for each backup
 
 * Postgresql - Name of the backup to restore can be found in container `postgresql-backup`
 * ElasticSearch - Name of the backup to restore can be found in console logs of `Application_ElasticSearch_Backup
@@ -41,7 +41,7 @@ These backups are stored in azure resource group `<env>-db-backups`. There will 
 
 #### Jenkins
 
-These backups are stored in azure resource group `admin-backups`. There will be a storage account by name `adminbackups`. Name of the backup to restore can be found in container `jenkins-backup`
+These backups are stored in azure resource group `admin-backups`. There will be a storage account by name `backupsadmin`. Name of the backup to restore can be found in container `jenkins-backup`
 
 ## Purging Process
 
