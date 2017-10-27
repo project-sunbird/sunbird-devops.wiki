@@ -11,8 +11,7 @@ We follow a common backup, restore and purging process for all data
 Data stored in following databases are periodically backed up using process mentioned above
 
 * Postgresql - Full DB backup us taken using `postgresql-backup` role which uses `pg_dump_all` internally.
-* ElasticSearch - [Snapshot](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-snapshots.html#_snapshot) based backups are stored in azure using [azure repository plugin]. Uses ansible role `es-azure-snapshot`
- (https://www.elastic.co/guide/en/elasticsearch/plugins/5.6/repository-azure.html)
+* ElasticSearch - [Snapshot](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-snapshots.html#_snapshot) based backups are stored in azure using [azure repository plugin](https://www.elastic.co/guide/en/elasticsearch/plugins/5.6/repository-azure.html). Uses ansible role `es-azure-snapshot`
 * Cassandra - Full DB backups taken using ansible role `cassandra-backup` 
 * MongoDB - Full DB backups taken using ansible role `mongo-backup`
 
@@ -48,6 +47,6 @@ These backups are stored in azure resource group `admin-backups`. There will be 
 * Purging of backup in azure blob storage is scheduled using [azure logic app](https://sameeraman.wordpress.com/2017/08/25/logic-apps-delete-files-older-than-x-days-from-a-blob-storage/). The steps are listed in [[ Azure blob storage purge setup ]]
 * Backup data is retained for 30 days by default
 * Purging has been setup for postgresql, cassandra and jenkins. 
-* Elasticsearch does incremental backup and snapshots, hence no purging is required
+* Elasticsearch does incremental backup and snapshots. Snapshots are purged using ansible role `es5-snapshot-purge` which uses [elasticsearch-curator](https://www.elastic.co/guide/en/elasticsearch/client/curator/5.2/index.html) internally
 * Mongodb will removed soon, hence no purging has been setup
 
