@@ -46,6 +46,6 @@ These backups are stored in azure resource group `admin-backups`. There will be 
 
 * Backup data is retained for 30 days by default
 * Purging of postgresql, cassandra and jenkins backup in azure blob storage is scheduled using [azure logic app](https://sameeraman.wordpress.com/2017/08/25/logic-apps-delete-files-older-than-x-days-from-a-blob-storage/). The steps are listed in [[ Azure blob storage purge setup ]]
-* Elasticsearch snapshots are purged using ansible role `es5-snapshot-purge` which uses [elasticsearch-curator](https://www.elastic.co/guide/en/elasticsearch/client/curator/5.2/index.html) internally
+* Elasticsearch snapshots are purged using ansible role `es5-snapshot-purge` which uses [elasticsearch-curator](https://www.elastic.co/guide/en/elasticsearch/client/curator/5.2/index.html) internally. This purging step runs inside job `Application_ElasticSearch_Backup`. Purging step runs after the backup step
 * Mongodb will removed soon, hence no purging has been setup
 
