@@ -25,10 +25,10 @@
 **no_of_lines** : Number of latest log lines required from the particular service.
 
 **service-name**:
-	player_player
-	content_service_content_service
-	actor-service
-	learner-service
+* 	player_player
+* 	content_service_content_service
+* 	actor-service
+* 	learner-service
 	
 
 
