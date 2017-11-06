@@ -51,6 +51,8 @@ kong_apis:
 * Run the following command
 
 ```
+# Ensure you have python 2.7 and python-pip installed
+pip install PyYAML
 python static-files/kong-api-scripts/kong_api_csv_to_yaml.py <apis_csv_file_path>
 ```
 
