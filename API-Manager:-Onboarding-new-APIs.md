@@ -40,7 +40,7 @@ kong_apis:
 
 ## Onboarding new API listed in APIs excel
 
-* The APIs are listed in [excel](https://docs.google.com/a/ilimi.in/spreadsheets/d/15fQRG1D8D214XhbLh-RKv078SJ2Au1_nXDMbsbUnpLc/edit?usp=sharing) which has following format
+* The APIs are listed in [excel](https://docs.google.com/spreadsheets/d/15fQRG1D8D214XhbLh-RKv078SJ2Au1_nXDMbsbUnpLc/edit?usp=sharing) which has following format
 
 | NAME          | WHITELIST GROUP | REQUEST PATH                           | UPSTREAM PATH                               | STATUS    | RATE LIMIT                       | REQUEST SIZE LIMIT             | LIMIT BY   | 
 |---------------|-----------------|----------------------------------------|---------------------------------------------|-----------|----------------------------------|--------------------------------|------------| 
