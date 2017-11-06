@@ -29,9 +29,9 @@ Welcome to the sunbird-devops wiki!
   * [[ Log purging ]]
   * [[ Managing kibana oauth access ]]
 * API Manager
-  * [[ API Manager: Onboarding new consumer or partner organization ]]
-  * [[ API Manager: Overriding rate limits at consumer level ]]
   * [[ API Manager: Onboarding APIs ]]
+  * [[ API Manager: Onboarding consumer or partner organization ]]
+  * [[ API Manager: Overriding rate limits at consumer level ]]
   * [Partner Organization : Onboarding API consumer & generating JWT token](https://github.com/project-sunbird/sunbird-commons/wiki/Partner-Organization-:-Onboarding-API-consumer-&-generating-JWT-token)
 * Docker
   * [[ Docker swarm management commands ]]
