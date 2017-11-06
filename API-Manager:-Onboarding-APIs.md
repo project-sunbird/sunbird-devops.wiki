@@ -38,7 +38,28 @@ kong_apis:
       config.allowed_payload_size: '{{ small_request_size_limit }}'
 ```
 
-## Onboarding new API listed in APIs excel
+## Onboarding new API
+
+* Add the new entry in APIs [excel](https://docs.google.com/spreadsheets/d/15fQRG1D8D214XhbLh-RKv078SJ2Au1_nXDMbsbUnpLc/edit?usp=sharing)
+* Add new entry for new API in `kong_apis` variable in `ansible/roles/kong-api/defaults/main.yml`. You can copy one of the existing API entry and change values for your API
+> Note: If you don't have edit rights to the repo, raise a pull request with the changes
+* Run jenkins job `AM_Onboard_APIs`
+
+## Updating APIs
+
+* Change the API in [excel](https://docs.google.com/spreadsheets/d/15fQRG1D8D214XhbLh-RKv078SJ2Au1_nXDMbsbUnpLc/edit?usp=sharing)
+* Modify the API(find by searching name of API) entry in `kong_apis` variable in `ansible/roles/kong-api/defaults/main.yml`
+> Note: If you don't have edit rights to the repo, raise a pull request with the changes
+* Run jenkins job `AM_Onboard_APIs`
+
+## Deleting APIs
+
+* Remove the API in [excel](https://docs.google.com/spreadsheets/d/15fQRG1D8D214XhbLh-RKv078SJ2Au1_nXDMbsbUnpLc/edit?usp=sharing)
+* Delete the API(find by searching name of API) in `kong_apis` variable in `ansible/roles/kong-api/defaults/main.yml`
+> Note: If you don't have edit rights to the repo, raise a pull request with the changes
+* Run jenkins job `AM_Onboard_APIs`
+
+## Onboarding APIs listed in APIs excel
 
 * The APIs are listed in [excel](https://docs.google.com/spreadsheets/d/15fQRG1D8D214XhbLh-RKv078SJ2Au1_nXDMbsbUnpLc/edit?usp=sharing) which has following format
 
