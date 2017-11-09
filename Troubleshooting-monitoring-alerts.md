@@ -8,6 +8,18 @@ This alert indicates no new backup has been uploaded to azure blob storage for a
 
 * Check the jenkins job `*_Backup` has run and succeeded in expected duration
 
+### `docker_swarm_node_down`
+
+This alert indicates one of node in docker swarm is down. This could happen either if the server running docker crashes(likely) or loses connectivity to swarm(less likely)
+
+**Troubleshooting**
+
+* SSH into docker swarm manager and check which node is down by executing `docker node ls`. Try to SSH to the node which is down
+
+**Action Items**
+
+* If node is shutdown, restart the server(from azure portal)
+* Follow the instructions in https://github.com/project-sunbird/sunbird-devops/wiki/Docker-swarm-troubleshooting#2-docker-swarm-worker-node-is-down
 
 ### `backup_size_is_too_small`
 
