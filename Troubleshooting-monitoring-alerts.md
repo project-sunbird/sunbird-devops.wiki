@@ -1,5 +1,23 @@
 # Alerts
 
+### `high_memory_usage_on_container`
+
+This alert indicates container is using over 90% memory. If it reaches the memory limit configured in docker swarm, this container will get restarted due to `OutOfMemory` error.
+
+**Troubleshooting**
+
+* Open `Container Details` dashboard in grafana
+* Select the time range between which alert was generated
+* Select the container interested in all the graphs in this dashboard
+* "Memory Usage" and "Memory Usage %" graphs shows memory usage over time
+
+**Action Items**
+
+* If this is unexpected behaviour for this application, debug the application running for memory leak issues
+* If high memory usage is expected across all environments, increment the default memory limit for this service in the ansible role `defaults/main.yml` in public repo
+* If high memory usage is expected in a specific environment, increment the memory limit for this service
+in the inventory group_vars of this environment
+
 ### `service_flapping`
 
 This alert indicates the service status has been flapping between up down for specified time
