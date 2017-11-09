@@ -1,5 +1,22 @@
 # Alerts
 
+### `backup_is_too_old`
+
+This alert indicates no new backup has been uploaded to azure blob storage for a while
+
+**Troubleshooting**
+
+* Check the jenkins job `*_Backup` has run and succeeded in expected duration
+
+
+### `backup_size_is_too_small`
+
+This alert indicates size backup file uploaded to azure blob is less than expected size. This would happen if backup script produces dummy file due to failure as happened in [gitlab database incident](https://about.gitlab.com/2017/02/01/gitlab-dot-com-database-incident/)
+
+**Troubleshooting**
+
+* Check the jenkins job `*_Backup` has run and succeeded without errors or warnings which might produce dummy backup file
+
 ### `high_memory_usage_on_container`
 
 This alert indicates container is using over 90% memory. If it reaches the memory limit configured in docker swarm, this container will get restarted due to `OutOfMemory` error.
