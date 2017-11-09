@@ -41,7 +41,7 @@ This alert indicates service is down as the url of the service or tcp port of se
 This alert indicates the service status has been flapping between up down for specified time
 
 **Troubleshooting**
-Same as [service_down](#service-down)
+Same as [service_down](#service_down)
 
 **Action Items**
-Same as [service_down](#service-down)
+Same as [service_down](#service_down)
