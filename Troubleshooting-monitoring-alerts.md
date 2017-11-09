@@ -38,18 +38,20 @@ This alert indicates service is down as the url of the service or tcp port of se
 * "Availability" graph shows up(value 1) and down(value 0) status for the url
 * "Probe Time" graph shows the time taken for accessing url
 * "Probe Status Code" shows the HTTP status code for the url. Status code `0` is returned when a url is unreachable or connection timed out after `5` seconds (configured time out value for urls)
-
-**Action Items**
-
 * Search for logs of this service in Kibana -> Discover -> Search `program: "*<service-name>*"`. Check if there are any errors related to service. Example search query: `program: "*learner-service*"`
-* If the logs doesn't not enough details, check service info following steps in [[ Docker swarm management commands ]]
+* If the logs doesn't not have enough details, check service info following steps in [[ Docker swarm management commands ]]
+
+### `service_replication_failure`
+
+This alert indicates the docker swarm is not able to launch all replicas for this service
+
+**Troubleshooting**
+* Check service info following steps in [[ Docker swarm management commands ]]
+* Search for logs of this service in Kibana -> Discover -> Search `program: "*<service-name>*"`. Check if there are any errors related to service. Example search query: `program: "*learner-service*"`
 
 ### `service_flapping`
 
 This alert indicates the service status has been flapping between up down for specified time
 
 **Troubleshooting**
-Same as [service_down](#service_down)
-
-**Action Items**
 Same as [service_down](#service_down)
