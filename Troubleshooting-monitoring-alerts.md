@@ -29,6 +29,17 @@ This alert indicates one of node in docker swarm is down. This could happen eith
 * If node is shutdown, restart the server(from azure portal)
 * Follow the instructions in https://github.com/project-sunbird/sunbird-devops/wiki/Docker-swarm-troubleshooting#2-docker-swarm-worker-node-is-down
 
+### `logs_ingestion_slow`
+
+This alert indicates logs are not central log aggregation server(logs elastic search)
+
+**Troubleshooting**
+
+* Search for logs in Kibana -> Discover -> Search `*`. On left side panel, click on program filter to check if logs not flowing for a particular service or for all services
+
+**Action Items**
+
+
 ### `high_memory_usage_on_container`
 
 This alert indicates container is using over 90% memory. If it reaches the memory limit configured in docker swarm, this container will get restarted due to `OutOfMemory` error.
