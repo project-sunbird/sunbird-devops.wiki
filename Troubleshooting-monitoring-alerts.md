@@ -18,6 +18,14 @@ This alert indicates container is using over 90% memory. If it reaches the memor
 * If high memory usage is expected in a specific environment, increment the memory limit for this service
 in the inventory group_vars of this environment
 
+### `monitoring_service_down`
+
+This indicates the exporter configured for scraping metrics is not reachable by prometheus. This is usually because exporter may not be running due to an issue
+
+**Troubleshooting**
+
+* Check service info following steps in [[ Docker swarm management commands ]]
+
 ### `service_down`
 
 This alert indicates service is down as the url of the service or tcp port of service is not reachable
