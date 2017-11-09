@@ -23,6 +23,7 @@ Welcome to the sunbird-devops wiki!
   * [[ Monitoring kong requests ]]
   * [[ Monitoring kong cluster status ]]
   * [[ Monitoring the monitoring system ]]
+  * [[ Troubleshooting monitoring alerts ]]
 * Logging
   * [[ Log aggregation overview ]]
   * [[ Log Format for Applications ]]
