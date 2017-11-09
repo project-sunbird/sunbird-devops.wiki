@@ -55,3 +55,18 @@ This alert indicates the service status has been flapping between up down for sp
 
 **Troubleshooting**
 Same as [service_down](#service_down)
+
+### `service_replication_failure`
+
+This alert indicates the docker swarm is not able to launch all replicas for this service
+
+**Troubleshooting**
+* Check service info following steps in [[ Docker swarm management commands ]]
+* Search for logs of this service in Kibana -> Discover -> Search `program: "*<service-name>*"`. Check if there are any errors related to service. Example search query: `program: "*learner-service*"`
+
+### `too_many_server_side_http_errors `
+
+This alert indicates there were too many 5xx HTTP status code(server side errors) responses are logged in proxy(nginx) logs
+
+**Troubleshooting**
+* Search for proxy logs in Kibana -> Discover -> Search `program: *proxy* AND (message: "HTTP/1.1 500" OR message: "HTTP/1.1 503")`. In the log `message`, check the request paths for which these error logs are generated
