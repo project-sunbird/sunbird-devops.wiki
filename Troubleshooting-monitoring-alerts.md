@@ -18,9 +18,9 @@ This alert indicates container is using over 90% memory. If it reaches the memor
 * If high memory usage is expected in a specific environment, increment the memory limit for this service
 in the inventory group_vars of this environment
 
-### `service_flapping`
+### `service_down`
 
-This alert indicates the service status has been flapping between up down for specified time
+This alert indicates service is down as the url of the service or tcp port of service is not reachable
 
 **Troubleshooting**
 
@@ -31,3 +31,17 @@ This alert indicates the service status has been flapping between up down for sp
 * "Probe Time" graph shows the time taken for accessing url
 * "Probe Status Code" shows the HTTP status code for the url. Status code `0` is returned when a url is unreachable or connection timed out after `5` seconds (configured time out value for urls)
 
+**Action Items**
+
+* Search for logs of this service in Kibana -> Discover -> Search `program: "*<service-name>*"`. Check if there are any errors related to service. Example search query: `program: "*learner-service*"`
+* If the logs doesn't not enough details, check service info following steps in [[ Docker swarm management commands ]]
+
+### `service_flapping`
+
+This alert indicates the service status has been flapping between up down for specified time
+
+**Troubleshooting**
+Same as [service_down](#service-down)
+
+**Action Items**
+Same as [service_down](#service-down)
