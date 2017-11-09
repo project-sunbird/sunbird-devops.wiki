@@ -70,6 +70,10 @@ This alert indicates service is down as the url of the service or tcp port of se
 * Search for logs of this service in Kibana -> Discover -> Search `program: "*<service-name>*"`. Check if there are any errors related to service. Example search query: `program: "*learner-service*"`
 * If the logs doesn't not have enough details, check service info following steps in [[ Docker swarm management commands ]]
 
+**Action Items**
+
+* Follow the instructions in https://github.com/project-sunbird/sunbird-devops/wiki/Docker-swarm-troubleshooting#1-service-not-starting-or-gets-killed-often
+
 ### `service_replication_failure`
 
 This alert indicates the docker swarm is not able to launch all replicas for this service
@@ -77,6 +81,10 @@ This alert indicates the docker swarm is not able to launch all replicas for thi
 **Troubleshooting**
 * Check service info following steps in [[ Docker swarm management commands ]]
 * Search for logs of this service in Kibana -> Discover -> Search `program: "*<service-name>*"`. Check if there are any errors related to service. Example search query: `program: "*learner-service*"`
+
+**Action Items**
+
+* Follow the instructions in https://github.com/project-sunbird/sunbird-devops/wiki/Docker-swarm-troubleshooting#1-service-not-starting-or-gets-killed-often
 
 ### `service_flapping`
 
