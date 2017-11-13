@@ -11,7 +11,7 @@ docker node ls
 ### List services running in swarm
 
 ```
-docker services ls
+docker service ls
 ```
 
 *Jenkins job*: `Docker_Swarm_Service_List`
