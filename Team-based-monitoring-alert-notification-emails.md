@@ -1,19 +1,19 @@
 * The alerts are configured in a way to ensure teams get alert notifications for services they own
 * This is achieved using [`route`](https://prometheus.io/docs/alerting/configuration/#route) feature provided by alert manager
 
-This is achieved by attaching `owner` label to the metrics by configuring scrape jobs in `prometheus.yml`. Example
+This is achieved by attaching `service_name` label to the metrics by configuring jobs in `prometheus.yml`. Example
 
 ```yml
 # prometheus.yml
 - job_name: 'availability_static_site'
   ...    
   labels:
-    "owner": "site_team"
+    "service_name": "sunbird_static_site"
 
 - job_name: 'availability_cassandra'
   ...    
   labels:
-    "owner": "app_team"
+    "service_name": "cassandra"
 ```
 
 
@@ -26,11 +26,11 @@ route:
   routes:
   - receiver: slack # always send alerts to slack channel
     continue: true
-  - match:
-      owner: app_team
+  - match_re:
+      service_name: "actor-service|learner-service|cassandra"
     receiver: app_team
-  - match:
-      owner: site_team
+  - match_re:
+      service_name: "sunbird_static_site"
     receiver: site_team
 ...
 ```
