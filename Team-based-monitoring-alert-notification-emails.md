@@ -22,7 +22,7 @@ Routes are configured as
 ```yml
 # alertmanagerconfig.yml
 route:
-  receiver: 'devops_team' # default receiver when route defined below is matched
+  receiver: 'devops_team' # default receiver when route defined below is NOT matched
   routes:
   - receiver: slack # always send alerts to slack channel
     continue: true
