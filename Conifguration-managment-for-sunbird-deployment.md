@@ -1,3 +1,5 @@
+**CONFIGURATION MANAGEMENT:**
+
 1)***Jenkins jobs to pick the environment variable from globally***
 * Create one global variable in jenkins RELEASE_BRANCH in manage-jenkins/configure system.
 * Everyjob should contain the string parameter RELEASE_BRANCH. 
@@ -34,10 +36,26 @@
 * Above job picks the new release branch name from the `RELEASE_BRANCH` global variable.
 * We should make sure previous release branch is merged to the master before running this job.
 
+**ROLL BACK OF DEPLOYMENT**
+
 7)***Roll back of production deployment***
 * It achieved if we followed the release branching strategy.
 * Passing version number of the release branch is challenging while production roll back.
 
+**POST DEPLOYMENT VERIFICATION**
 
+8)***Health check for services***
+* Check the service is up or not.
+* Check connectivity between the services is good.
+* Check the connectivity from the services to databases.
+
+9)***Check the replication***
+* Verify all the containers started.
+* Check `docker service ps`
+* Check for which version is deployed.
+
+10)***Check for the cpu,disk and ram***
+* Given limits and reservations for each service .
+* Check the how much each service is consumed.
 
 
