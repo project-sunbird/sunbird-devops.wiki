@@ -27,9 +27,17 @@
 * Docker hub will be have many bronze images. 
 * Minor number mismatch will happen while doing hotfix deployment.
 * How can we bring the minor version to 1 when a new release starts.
-* What fix the jenkins job is deleted. 
+* How to  fix if the jenkins job is deleted. 
 
 6)***Automate creating the branch***
 * Create a jenkins job which will create the new release branch across all the sunbird repos when release is started.
 * Above job picks the new release branch name from the `RELEASE_BRANCH` global variable.
 * We should make sure previous release branch is merged to the master before running this job.
+
+7)***Roll back of production deployment***
+* It achieved if we followed the release branching strategy.
+* Passing version number of the release branch is challenging while production roll back.
+
+
+
+
