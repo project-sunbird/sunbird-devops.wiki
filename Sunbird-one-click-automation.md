@@ -1,13 +1,24 @@
-# Objective:
-  Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved in setting up Sunbird in medium scale deployment. 
+## Objective:
+
+  Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved 
+  in setting up Sunbird in medium scale deployment. (6weeks-3days-1.5day) .This is acheived by below two key 
+  features :
+
+  * [Main Config File (MCF)](#MCF) 
+  * [Sunbird Setup Script (SSS)](#SSS)
+
+2)Make documentation simple and place in correct order.
+
+3)Scaling - Flexible to increase Ram,Replication.
+
+4)Customized documentation for setting any service on vm.
+
+5)SSL certs copying .
+
+6)Backup and restore scripts. 
 
 
-# Key Features :
- * Main Config File (MCF) 
- * Sunbird Setup Script (SSS)
-
-
-## Main Config File (MCF): ##
+## Main:
 
   * It is a single global configuration file (YML) which will be used in the Sunbird Setup Script (SSS). It is passed as an external config to all the ansible-playbook command using `--extra-vars "@some_file.yml"`. All the variables in this config file are more generalized without any duplication. Variables mentioned in `<implementation-name>-devops/ansible/inventories/<environment-name>/group_vars/<environment-name>` file will be overridden by the values set in the main configuration file.
 
@@ -43,7 +54,7 @@ All the  variables in MCF are injected to the group_var file.
 ```
 
 
-## Sunbird Setup Script (SSS): 
+## SSS: 
    It is a Master shell script which will internally call and execute many other shell scripts to setup the sunbird. Sunbird consumer will be running only Sunbird Setup Script (SSS) and the deploy-core.sh (not part of SSS)  scripts to bring the entire environment up and running. SSS reads the `implementation-name` and `<env>` from the Main Config File (MCF) and pass as Command Line arguments to the other shell scripts inside the Sunbird Setup Script (SSS). Sample SSS looks like below.
 
 ```
