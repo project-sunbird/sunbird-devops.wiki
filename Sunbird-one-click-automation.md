@@ -1,11 +1,8 @@
 ## Objective:
 
-  Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved 
-  in setting up Sunbird in medium scale deployment. (6weeks-3days-1.5day) .This is acheived by below two key 
-  features :
-
-  * [Main Config File (MCF)](#MCF) 
-  * [Sunbird Setup Script (SSS)](#SSS)
+1. Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved in setting up Sunbird in medium scale deployment.(6weeks-3days-1.5day) .This is acheived by below two key features:
+    * [Main Config File (MCF)](#MCF) 
+    * [Sunbird Setup Script (SSS)](#SSS)
 
 2)Make documentation simple and place in correct order.
 
