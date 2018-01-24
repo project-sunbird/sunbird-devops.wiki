@@ -1,8 +1,8 @@
 ## Objective:
 
 1. Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved in setting up Sunbird in medium scale deployment.(6weeks-3days-1.5day) .This is acheived by below two key features:
-    * [Main Config File (MCF)](#MCF) 
-    * [Sunbird Setup Script (SSS)](#SSS)
+    * [Main Config File (MCF)](#mcf) -  [file link](https://github.com/project-sunbird/sunbird-devops/blob/release-1.4/ansible/inventories/sample/config)
+    * [Sunbird Setup Script (SSS)](#sss)
 
 2)Make documentation simple and place in correct order.
 
@@ -14,8 +14,7 @@
 
 6)Backup and restore scripts. 
 
-
-## Main:
+## MCF:
 
   * It is a single global configuration file (YML) which will be used in the Sunbird Setup Script (SSS). It is passed as an external config to all the ansible-playbook command using `--extra-vars "@some_file.yml"`. All the variables in this config file are more generalized without any duplication. Variables mentioned in `<implementation-name>-devops/ansible/inventories/<environment-name>/group_vars/<environment-name>` file will be overridden by the values set in the main configuration file.
 
