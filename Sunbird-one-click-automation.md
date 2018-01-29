@@ -1,8 +1,8 @@
 ## Objective:
 
-1. Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved in setting up Sunbird in medium scale deployment.(6weeks-3days-1.5day) .This is acheived by below two key features:
+1. Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved in setting up Sunbird in medium scale deployment.(6weeks-3days-1.5hr) .This is acheived by below two key features:
     * [Main Config File (MCF)](#mcf) -  [file link](https://github.com/project-sunbird/sunbird-devops/blob/release-1.4/ansible/inventories/sample/config)
-    * [Sunbird Setup Script (SSS)](#sss)
+    * [Sunbird Setup Script (SSS)](#sss) - [file link](https://github.com/project-sunbird/sunbird-devops/blob/e329058eba23ce32957bdd27e5a639621cda6404/deploy/sunbird_install.sh)
 
 2)Make documentation simple and place in correct order.
 
@@ -18,7 +18,7 @@
 
   * It is a single global configuration file (YML) which will be used in the Sunbird Setup Script (SSS). It is passed as an external config to all the ansible-playbook command using `--extra-vars "@some_file.yml"`. All the variables in this config file are more generalized without any duplication. Variables mentioned in `<implementation-name>-devops/ansible/inventories/<environment-name>/group_vars/<environment-name>` file will be overridden by the values set in the main configuration file.
 
-  * Purpose of doing this way is to reduce the effort of updating the repetitive values of the variables in the group_vars and to maintain idempotency. Explained in detail below with example.
+  * Purpose of doing this way is to reduce the effort of updating the repetitive values of the variables in the [group_vars](https://github.com/project-sunbird/sunbird-devops/blob/master/ansible/inventories/sample/group_vars/sample) and to maintain idempotency. Explained in detail below with example.
 
 
 ```
