@@ -21,33 +21,33 @@
   * Purpose of doing this way is to reduce the effort of updating the repetitive values of the variables in the [group_vars](https://github.com/project-sunbird/sunbird-devops/blob/master/ansible/inventories/sample/group_vars/sample) and to maintain idempotency. Explained in detail below with example.
 
 
-```
 Example:
 
 * Problem Statement: Currently, on the medium scale deployment for sunbird, all the databases are
 running on the same machine. Sunbird consumer should update the group_vars file with the private ip 
 of db's (ex: 10.10.0.1) on many places as listed below. 
 
+```
 cassandra_host:         10.10.0.1
 elasticsearch_host:     10.10.0.1
 postgresql_host:        10.10.0.1
 mongodb_host:           10.10.0.1
+```
 
-* Solution: Using Main Config File (MCF) we can overcome above problem. We will create a new variable inside the MCF(for ex: db_ip: 10.10.0.1) and it will get updated in the group_var file.
+* Solution: Using Main Config File (MCF) we can overcome above problem. We will create a new variable inside the MCF(for ex: `db_ip: 10.10.0.1`) and it will get updated in the group_var file.
 Below example describes how the MCF is configured.
 
-Suppose, inside the MCF we assigned a new variable which is `db_ip: 10.10.0.1`.
-And the group_vars file will look like
+Suppose, inside the MCF we assigned a new variable which is `db_ip: 10.10.0.1`. And the group_vars file will look like
 
+```
 cassandra_host:      "{{db_ip}}"
 elasticsearch_host:  "{{db_ip}}"
 postgresql_host:     "{{db_ip}}"
 mongodb_host:        "{{db_ip}}"
-
+```
 
 Conclusion: When ever we run the ansible-playbook command both MCF and group_var file is used. 
 All the  variables in MCF are injected to the group_var file.
-```
 
 
 ## SSS: 
@@ -64,8 +64,10 @@ implementation=$imp"-devops"
 
 **Options For SSS**:
 
-`-S`   :   Runs the particular sub script (ex: ./SSS.sh -S api)
-
+```
+╰─$ ./sunbird_install.sh -h
+Usage: ./sunbird_install.sh [ -s {config|dbs|apis|proxy|keycloak} ]
+```
 
 Once Sunbird Setup Script (SSS) is executed successfully, following items will be installed and configured.
 ```
