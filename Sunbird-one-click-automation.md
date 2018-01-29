@@ -1,7 +1,7 @@
 ## Objective:
 
 1. Make the sunbird installation initial setup more easy, reliable and efficient to reduce the complexity involved in setting up Sunbird in medium scale deployment.(6weeks-3days-1.5hr) .This is acheived by below two key features:
-    * [Main Config File (MCF)](#mcf) -  [file link](https://github.com/project-sunbird/sunbird-devops/blob/release-1.4/ansible/inventories/sample/config)
+    * [Main Config File (MCF)](#mcf) -  [file link](https://github.com/project-sunbird/sunbird-devops/blob/release-1.4/deploy/config)
     * [Sunbird Setup Script (SSS)](#sss) - [file link](https://github.com/project-sunbird/sunbird-devops/blob/release-1.4/deploy/sunbird_install.sh)
 
 2)Make documentation simple and place in correct order.
