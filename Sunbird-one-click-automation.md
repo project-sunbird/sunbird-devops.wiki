@@ -41,8 +41,6 @@ mongodb_host:           10.10.0.1
 -elasticsearch_host:     10.10.0.1
 -postgresql_host:        10.10.0.1
 -mongodb_host:           10.10.0.1
-+db_ip:                  10.10.0.1
-
 -proxy_site_key: +|
 -  -----BEGIN PRIVATE KEY-----
 -  MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDWOp0w86dZCGpV
@@ -72,7 +70,7 @@ mongodb_host:           10.10.0.1
 -  yCAU8KkcgeqZAT1cUbmbVpWgWJY71NrIxNYG3CcX3pvMthXfw9B3xjdYTUObOfmF
 -  kGko7GIteLziGT90IOz0Pno12g==
 -  -----END PRIVATE KEY-----
-+proxy_site_cert: /home/rajesh/certs/site.crt
+
 -proxy_site_cert: +|
 -  -----BEGIN CERTIFICATE-----
 -  MIIFRzCCBC+gAwIBAgISA7B1ACbKuwBSCncb8zpLOIuCMA0GCSqGSIb3DQEBCwUA
@@ -105,7 +103,10 @@ mongodb_host:           10.10.0.1
 -  HPaUFN6C9+4KjSrDzZCf1/6UJ/2HiAkIoZZNGdJHUKyqPzOQGbt4B+R5331ZzV88
 -  iedhULT7ub1d1uw=
 -  -----END CERTIFICATE-----
+
++db_ip: 10.10.0.1
 +proxy_site_key: /home/rajesh/certs/key.pem
++proxy_site_cert: /home/rajesh/certs/site.crt
 
 ```
 
