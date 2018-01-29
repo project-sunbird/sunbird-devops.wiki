@@ -3,7 +3,7 @@
 Make the sunbird installation initial setup more easy, reliable and efficient.
 
 Concerns it is going to address
-1)  To reduce the complexity involved in setting up Sunbird in medium scale deployment(6weeks-3days-1.5hr) .This is achieved by below two key features:
+1)  To reduce the complexity involved in setting up Sunbird in medium scale deployment(__6weeks-3days-1.5hr__) .This is achieved by below two key features:
     * [Main Config File (MCF)](#mcf) -  [file link](https://github.com/project-sunbird/sunbird-devops/blob/release-1.4/deploy/config)
     * [Sunbird Setup Script (SSS)](#sss) - [file link](https://github.com/project-sunbird/sunbird-devops/blob/release-1.4/deploy/sunbird_install.sh)
 
