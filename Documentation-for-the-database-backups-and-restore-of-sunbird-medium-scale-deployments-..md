@@ -32,7 +32,7 @@
 
 ./backup_postgres.sh 
 
-2.Copy the backup file from the `/tmp/postgresql-backup/<backup_file>` to `/tmp/postgresql-backup/<backup_file>` 
+2.Copy the backup file from the `/tmp/postgresql-backup/<backup_file>` 
 
 3. Restore postgres database
 
@@ -44,7 +44,7 @@
 
 ./backup_elasticsearch.sh 
 
-32 Copy the backup file,  Restore Elasticsearch
+2. Copy the backup file,  Restore Elasticsearch
 
 ./restore_elasticsearch.sh <restore_file>
 
