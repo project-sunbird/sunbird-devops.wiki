@@ -11,8 +11,8 @@ Sunbird Log aggregation overview (https://github.com/project-sunbird/sunbird-dev
 For the medium scale deployment, we will use the same docker swarm(app server) for deploying the logging stack. Make sure logger stack is deployed after the sunbird-core services deployment.  
 
 ## Steps:
-* Login to app-server.
-* cd sunbird-devops/deploy
+* SSH to app-server.
+* `cd sunbird-devops/deploy`
 * Update the `Logging` configuration block inside `~/sunbird-devops/deploy/config ` file.
 * ./sunbird_install.sh -s logger
 
