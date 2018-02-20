@@ -31,6 +31,7 @@ For the medium scale deployment, we will use the same docker swarm(app server) f
 8.Set
      Authorised JavaScript origins: https://{{your_dns_name}}
      Authorised redirect URIs     : https://{{your_dns_name}}/oauth2/callback
+
 9. Click `create`
 10. Set these values in config
      vault_google_client_id: Client ID	
