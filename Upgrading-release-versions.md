@@ -1,16 +1,18 @@
 __Prerequisite__
 
-- release log
+- Release Notes
+- Changelog
 
 ### Procedure
 
-- Backup Database, if it's being changed
-- uninstall the application
-- Install the application
-- Restore the Database
+- Backup Database schema and data, if it's being changed
+- Stop relevant services
+- Uninstall the applications if required
+- Install the applications if required
+- Restore the Database schema and data
 
 ### Structure
-
+e.g. 
 **upgrade.sh** 
 
 ```sh
