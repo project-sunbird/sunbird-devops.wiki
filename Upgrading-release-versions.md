@@ -11,6 +11,18 @@ __Prerequisite__
 - Install the applications if required
 - Restore the Database schema and data
 
+**Example Scenario** : upgrade from release-1.3 to release-1.4
+
+```sh
+# this folder is the previous one, while initial installation of release-1.3
+cd sunbird_devops
+git checkout release-1.4
+# Upgrading to release-1.4 from 1.3
+# please cd in to upgrade_scripts/ and fill up groupvars and hosts
+bash upgrade.sh
+```
+
+
 ### Structure
 e.g. 
 **upgrade.sh** 
