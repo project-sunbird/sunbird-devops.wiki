@@ -1,8 +1,13 @@
+__Prerequisite__
+
+- release log
+
 ### Procedure
 
-- DB/APP backup
-- App upgradation
-- DB/APP data restore
+- Backup Database, if it's being changed
+- uninstall the application
+- Install the application
+- Restore the Database
 
 ### Structure
 
