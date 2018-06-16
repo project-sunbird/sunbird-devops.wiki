@@ -1,20 +1,24 @@
-1. Create s3 blob for storing the content which gets distributed by CDN.
-- Create CORS for storage account
-  - Click on the CORS option in left hand side
+> CDN and Azure Blob must be in same resource group
+1. Create a resource group for CDN AND BLOB
 
-  - Create a CORS Rule
+2. Create Azure blob for storing the content which gets distributed by CDN. 
 
-      * Allowed origins: *
+  * To create CORS rule, Click on the CORS option in left hand side
 
-      * Allowed Verbs: GET, OPTIONS
+    * Allowed origins: *
 
-      * Allowed Headers: Access-Control-Allow-Method,Origin
+    * Allowed Verbs: GET, OPTIONS
 
-      * Exposed Headers: Access-Control-Allow-Origin,Access-Control-Allow-Methods
+    * Allowed Headers: Access-Control-Allow-Method,Origin
 
-      * Maximum Age: 200
+    * Exposed Headers: Access-Control-Allow-Origin,Access-Control-Allow-Methods
 
-2. Create a CDN in Azure 
+    * Maximum Age: 200
 
-- Create Edge point
-  - Point Edge location origin as an azure blob
+3. Create a CDN in Azure 
+
+  * Create Edge point
+
+  * Point Edge location origin as an azure blob
+
+  * In caching rules, enable caching for unique strings
