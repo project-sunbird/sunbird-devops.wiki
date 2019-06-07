@@ -17,4 +17,4 @@ opt/kafka/bin/kafka-console-consumer.sh --zookeeper localhost:2181  --topic <top
 
 ## To reassign the partion or increase the replication of topics
 /opt/kafka/bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file ~/sample.json --execute
-/opt/kafka/bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file ~/sample.json --verify
+<br/>/opt/kafka/bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file ~/sample.json --verify
