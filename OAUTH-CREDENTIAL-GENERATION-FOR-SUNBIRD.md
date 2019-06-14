@@ -1,6 +1,6 @@
 # Types of OAUTH Sunbird has:-
 
-* Portal OAUTH
+* [here](#Portal OAUTH)
 * Portal CAPTCHA
 * Kibana OAUTH
 * Superset OAUTH
