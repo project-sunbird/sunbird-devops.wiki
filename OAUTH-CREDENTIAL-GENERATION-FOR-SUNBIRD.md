@@ -1,6 +1,6 @@
 # Types of OAUTH Sunbird has:-
 
-* [Portal OAUTH] (#Portal OAUTH Generation)
+* Portal OAUTH
 * Portal CAPTCHA
 * Kibana OAUTH
 * Superset OAUTH
@@ -9,7 +9,7 @@
 
 ***
 
-### Portal OAUTH Generation 
+# Portal OAUTH Generation 
 **NOTE: [Skip Few Steps If Not doing it for first time]**
 
 * Login to google developer console - [ https://console.developers.google.com/ ], Read the Terms and services and accept the agreement.
