@@ -53,7 +53,7 @@
 * Login to google developer console - [ https://www.google.com/recaptcha/admin ], Read the Terms and services and accept the agreement.
 * Label: https://DNS > reCAPTCHA Type: reCAPTCHA v2[Invisible reCAPTCHA badge], Domains: DNS[without http or https] > Accept the reCAPTCHA Terms of Service > Send alerts to owners [NO] > SUBMIT
 * Save the Site key and Secret Key 
-* Update the variable "core_vault_sunbird_google_captcha_site_key_portal" with 
+* Update the variable "core_vault_sunbird_google_captcha_site_key_portal" with site key and deploy portal.
 
 
 ***
