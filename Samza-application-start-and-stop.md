@@ -1,4 +1,4 @@
-1. To list the running node(yarn-slaves):
+``1. To list the running node(yarn-slaves):
     
    /usr/local/hadoop/bin/yarn node -list -states RUNNING
 
