@@ -39,3 +39,5 @@
 
 7. To stop and start the resourcemanager:
    switch to hduser,
+   /usr/local/hadoop/sbin/yarn-daemon.sh stop resourcemanager
+   /usr/local/hadoop/sbin/yarn-daemon.sh start resourcemanager
