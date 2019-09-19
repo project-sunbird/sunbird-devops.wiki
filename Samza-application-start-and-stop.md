@@ -32,12 +32,12 @@
 
    /usr/local/hadoop/logs/userlogs
 
-6. To stop and start the nodemanager:
-    switch to hduser,
-   /usr/local/hadoop/sbin/yarn-daemon.sh stop nodemanager
-   /usr/local/hadoop/sbin/yarn-daemon.sh start nodemanager
+6. To stop and start the nodemanager:<br/>
+    switch to hduser,<br/>
+   /usr/local/hadoop/sbin/yarn-daemon.sh stop nodemanager<br/>
+   /usr/local/hadoop/sbin/yarn-daemon.sh start nodemanager<br/>
 
-7. To stop and start the resourcemanager:
-   switch to hduser,
-   /usr/local/hadoop/sbin/yarn-daemon.sh stop resourcemanager
-   /usr/local/hadoop/sbin/yarn-daemon.sh start resourcemanager
+7. To stop and start the resourcemanager:<br/>
+   switch to hduser,<br/>
+   /usr/local/hadoop/sbin/yarn-daemon.sh stop resourcemanager<br/>
+   /usr/local/hadoop/sbin/yarn-daemon.sh start resourcemanager<br/>
