@@ -20,7 +20,7 @@
 
    iii.  Run the below command by  replacinng the properties file name with specific to samza application(jobs).
 
-         bin/run-job.sh --config-factory=org.apache.samza.config.factories.PropertiesConfigFactory --config-path=config/<properties file name>
+         bin/run-job.sh --config-factory=org.apache.samza.config.factories.PropertiesConfigFactory --config-path= config/<properties file name>
 
    (i.e) Below is the example command to start the telemetry-validator samza application:
 
@@ -31,3 +31,11 @@
 5. Log path:
 
    /usr/local/hadoop/logs/userlogs
+
+6. To stop and start the nodemanager:
+    switch to hduser,
+   /usr/local/hadoop/sbin/yarn-daemon.sh stop nodemanager
+   /usr/local/hadoop/sbin/yarn-daemon.sh start nodemanager
+
+7. To stop and start the resourcemanager:
+   switch to hduser,
