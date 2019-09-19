@@ -14,7 +14,7 @@
 
 # 4. To start the samza application:
 
-   ```i.  Switch to hduser
+    i.  Switch to hduser
 
    ii.  cd samza-jobs/{{env}}/extract/application-name-version-distribution.tar.gz
 
@@ -26,7 +26,7 @@
 
          cd samza-jobs/ntpprod/extract/telemetry-validator-<version>-distribution.tar.gz
 
-         bin/run-job.sh --config-factory=org.apache.samza.config.factories.PropertiesConfigFactory --config-path= config/telemetry-validator.properties```
+         bin/run-job.sh --config-factory=org.apache.samza.config.factories.PropertiesConfigFactory --config-path= config/telemetry-validator.properties
 
 # 5. Log path:
 
