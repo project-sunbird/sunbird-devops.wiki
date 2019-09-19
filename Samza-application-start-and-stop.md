@@ -1,16 +1,16 @@
 # 1. To list the running node(yarn-slaves):
     
-   /usr/local/hadoop/bin/yarn node -list -states RUNNING
+   ```/usr/local/hadoop/bin/yarn node -list -states RUNNING```
 
 # 2. To list the running samza application(jobs):
 
-   /usr/local/hadoop/bin/yarn application --list | awk '{print $1 " " $2 " " $6 " " $7 " " $9}'
+   ```/usr/local/hadoop/bin/yarn application --list | awk '{print $1 " " $2 " " $6 " " $7 " " $9}'```
 
 # 3. To kill the samza application:
 
-   /usr/local/hadoop/bin/yarn application -kill <application id>
+   ```/usr/local/hadoop/bin/yarn application -kill <application id>
    
-   (i.e) /usr/local/hadoop/bin/yarn application -kill application_1533552119356_0040
+   (i.e) /usr/local/hadoop/bin/yarn application -kill application_1533552119356_0040```
 
 # 4. To start the samza application:
 
