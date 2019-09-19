@@ -14,7 +14,7 @@
 
 # 4. To start the samza application:
 
-    i.  Switch to hduser
+    ```i.  Switch to hduser
 
    ii.  cd samza-jobs/{{env}}/extract/application-name-version-distribution.tar.gz
 
@@ -27,17 +27,20 @@
          cd samza-jobs/ntpprod/extract/telemetry-validator-<version>-distribution.tar.gz
 
          bin/run-job.sh --config-factory=org.apache.samza.config.factories.PropertiesConfigFactory --config-path= config/telemetry-validator.properties
+```
 
 # 5. Log path:
 
    ```/usr/local/hadoop/logs/userlogs```
 
 # 6. To stop and start the nodemanager:
-    switch to hduser,
+   ``` switch to hduser,
    /usr/local/hadoop/sbin/yarn-daemon.sh stop nodemanager
    /usr/local/hadoop/sbin/yarn-daemon.sh start nodemanager
+   ```
 
 # 7. To stop and start the resourcemanager:<br/>
-   switch to hduser,
+    ```switch to hduser,
    /usr/local/hadoop/sbin/yarn-daemon.sh stop resourcemanager
    /usr/local/hadoop/sbin/yarn-daemon.sh start resourcemanager
+```
