@@ -37,5 +37,5 @@ OR
 sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
 
 
-## To updated the retention period
+## To update the retention period
 /opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --alter --topic <topicname> --config retention.ms=0
