@@ -2,7 +2,7 @@
 `/opt/kafka/bin/kafka-topics.sh --list --zookeeper localhost:2181`
 
 ## To run the console consumer
-`opt/kafka/bin/kafka-console-consumer.sh --zookeeper localhost:2181  --topic <topic name>
+`/opt/kafka/bin/kafka-console-consumer.sh --zookeeper localhost:2181  --topic <topic name>
 /opt/kafka/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic ntpprod.learning.events.failed --from-beginning`
 
 ## To get the topics offset
