@@ -44,7 +44,7 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
  - Describe the topic for which you want to increase the replication factor and check the replication factor count by using the below command.
     - /opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic <topic name>
 
- - Keep the below json in one file and fill out the topic name, partition number and replicas.
+ - Keep the below json in one file(This file will be used in next step) and fill out the topic name, partition number and replicas.
 ```
 {
   "version": 1, 
@@ -56,5 +56,8 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
   ]
 }
 ```
+ - Execute the below command in one of the kafka broker to start the partition reassignment.
+
+   -  `/opt/kafka/bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file <json-file-name> --execute`
  
 
