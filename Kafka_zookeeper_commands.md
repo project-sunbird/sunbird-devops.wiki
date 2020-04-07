@@ -45,8 +45,8 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
     - /opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic <topic name>
 
  - Keep the below json in one file and fill out the topic name, partition number and replicas.
-`
-{
+
+```{
   "version": 1, 
   "partitions":[
      {"topic":"ntpprod.telemetry.ingest","partition":0,"replicas":[3,1]},
@@ -55,6 +55,6 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
      {"topic":"ntpprod.telemetry.ingest","partition":3,"replicas":[3,1]}
   ]
 }
-`
+```
  
 
