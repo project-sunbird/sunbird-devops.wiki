@@ -45,7 +45,7 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
  - Describe the topic for which you want to increase the replication factor and check the replication factor count by using the below command.
     - `/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic <topic name>`
 
- - Keep the below json in one file(This file will be used in next step) and fill out the topic name, partition number and replicas.
+ - Keep the below json in one file(This file will be used in next step) and fill out the topic name, partition number and replicas based on requirement.
 ```
 {
   "version": 1, 
