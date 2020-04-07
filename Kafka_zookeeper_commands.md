@@ -9,7 +9,7 @@
 `/opt/kafka/bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list localhost:9092 --topic <topic name> --time -1`
 
 ## To describe the topic
-`/opt/kafka/bin/kafka-topics.sh --describe --zookeeper localhost:2181  --topic <topic name>``
+`/opt/kafka/bin/kafka-topics.sh --describe --zookeeper localhost:2181  --topic <topic name>`
 
 ## To alter the topic or To increase the partion
 `/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --alter --topic <topic name> --partitions 6`
