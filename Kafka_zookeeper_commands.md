@@ -65,7 +65,7 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
 
    - `/opt/kafka/bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file <json-file-name> --verify`
 
- - You will see the output of above command if the partition reassignment is completed successfully.
+ - You will see the output of above command as below if the partition reassignment is completed successfully.
 
 ```
 Status of partition reassignment: 
