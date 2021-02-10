@@ -1,3 +1,8 @@
+## To check the Kafka broker cluster status
+Use the below command to check the available broker nodes in the Kafka cluster. If you are running this command to check the 3 node Kafka cluster then the output will be [1, 2, 3].
+
+`/opt/kafka/bin/zookeeper-shell.sh localhost:2181 ls /brokers/ids`
+
 ## To list the topics
 `/opt/kafka/bin/kafka-topics.sh --list --zookeeper localhost:2181`
 
