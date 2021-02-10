@@ -30,7 +30,10 @@
 ## TO update the retention hours
 `/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --alter --topic <topic name> --config retention.ms=<>`
 
-## To delete the topics from zookeeper level forcefully
+## TO update the topic max.message.bytes setting
+`/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --alter --topic <topic name> --config max.message.bytes=<>`
+
+## To delete the topics from the zookeeper level forcefully
 ```
 rmr /brokers/topics/{topic_name}
 rmr /admin/delete_topics/{topic_name}
@@ -41,11 +44,12 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
 ## To update the retention period
 `/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --alter --topic <topicname> --config retention.ms=0`
 
-## To increase the replication factor for topic partition:
+## To increase the replication factor for topic partition or partition reassignment
+   **NOTE:** These steps can be used when we are scaling the Kafka cluster and want to reassign the partitions to the new node 
  - Describe the topic for which you want to increase the replication factor and check the replication factor count by using the below command.
     - `/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic <topic name>`
 
- - Keep the below json in one file(This file will be used in next step) and fill out the topic name, partition number and replicas based on requirement.
+ - Keep the below JSON in one file(This file will be used in next step) and fill out the topic name, partition number and replicas based on requirement.
 ```
 {
   "version": 1, 
