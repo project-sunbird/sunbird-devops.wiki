@@ -39,6 +39,7 @@ Use the below command to check the available broker nodes in the Kafka cluster. 
 `/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --alter --topic <topic name> --config max.message.bytes=<>`
 
 ## To delete the topics from the zookeeper level forcefully
+**Note**: Not advisable to execute this command in production.
 ```
 rmr /brokers/topics/{topic_name}
 rmr /admin/delete_topics/{topic_name}
