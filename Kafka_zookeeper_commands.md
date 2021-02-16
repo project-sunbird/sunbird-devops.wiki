@@ -86,7 +86,7 @@ Reassignment of partition env.telemetry.ingest-3 completed successfully
 ```
  
 
-##To find the big size events in a specific topic: 
+## To find the big size events in a specific topic: 
 
 * Describe the topic to get how many partitions available.
 * Get the current offset for the failed flink job by describing the consumer group of that job. Get the consumer group name from the values.j2 file from flink jobs deployment helm chart. Take the current offset from the CURRENT-OFFSET column from the output for each partition and use it in the below script.
