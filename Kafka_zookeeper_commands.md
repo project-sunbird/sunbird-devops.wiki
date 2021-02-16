@@ -55,7 +55,7 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
  - Describe the topic for which you want to increase the replication factor and check the replication factor count by using the below command.
     - `/opt/kafka/bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic <topic name>`
 
- - Keep the below JSON in one file(This file will be used in next step) and fill out the topic name, partition number and replicas based on requirement.
+ - Keep the below JSON in one file(This file will be used in the next step) and fill out the topic name, partition number, and replicas based on the requirement.
 ```
 {
   "version": 1, 
@@ -67,15 +67,15 @@ sudo ./zookeeper-shell.sh localhost:2181 rmr /brokers/topics/your_topic
   ]
 }
 ```
- - Execute the below command in one of the kafka broker to start the partition reassignment.
+ - Execute the below command in one of the Kafka brokers to start the partition reassignment.
 
    -  `/opt/kafka/bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file <json-file-name> --execute`
 
- - Check the status of partition reassignment by using below command.
+ - Check the status of partition reassignment by using the below command.
 
    - `/opt/kafka/bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file <json-file-name> --verify`
 
- - You will see the output of above command as below if the partition reassignment is completed successfully.
+ - You will see the output of the above command as below if the partition reassignment is completed successfully.
 
 ```
 Status of partition reassignment: 
@@ -85,4 +85,59 @@ Reassignment of partition env.telemetry.ingest-2 completed successfully
 Reassignment of partition env.telemetry.ingest-3 completed successfully
 ```
  
+
+##To find the big size events in a specific topic: 
+
+* Describe the topic to get how many partitions available.
+* Get the current offset for the failed flink job by describing the consumer group of that job. Get the consumer group name from the values.j2 file from flink jobs deployment helm chart. Take the current offset from the CURRENT-OFFSET column from the output for each partition and use it in the below script.
+
+```
+#!/usr/bin/python
+import sys
+reload(sys)
+sys.setdefaultencoding('utf8')
+​
+import json
+import os
+​
+partition_num=14
+file_path="/home/kaliraja/extractor_{}.json".format(partition_num)
+cnt=0
+​
+offsets = {
+    6: 1094182919,
+    7: 1102557342,
+    8: 725922918,
+    9: 711410778,
+    10: 726199863,
+    11: 717579325,
+    12: 696646219,
+    13: 725824982,
+    14: 711230106,
+    15: 725814842
+}
+​
+kafka_offsets_cmd="/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic ntpprod.telemetry.ingest --partition {} --offset {} --max-messages 5000 > /home/anandp/extractor_{}.json".format(partition_num, offsets[partition_num], partition_num)
+​
+os.system("{}".format(kafka_offsets_cmd))
+​
+output_file_name = "/home/kaliraja/extractor_error_events_{}.txt".format(partition_num)
+os.system("touch {}".format(output_file_name))
+output_file = open(output_file_name, "a")
+​
+def utf8len(string):
+    return len(string.encode('utf-8'))
+​
+with open(file_path) as f:
+    for line in f:
+        cnt = cnt + 1
+        batch_event = json.loads(line)['events']
+        for event in batch_event:
+            line_size = utf8len(line)
+            if(line_size > 4194304):
+                output_file.write("{}\t{}".format(cnt, json.dumps(event)))
+​
+output_file.close()
+```
+
 
