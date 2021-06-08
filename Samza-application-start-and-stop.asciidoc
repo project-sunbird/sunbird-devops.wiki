@@ -30,7 +30,8 @@
 
 # 5. Log path:
 
-   /usr/local/hadoop/logs/userlogs
+   /usr/local/hadoop/logs/userlogs/<AppID>
+   Get the app id from 2nd step
 
 # 6. To stop and start the nodemanager:
    switch to hduser,
